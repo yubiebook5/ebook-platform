@@ -122,9 +122,12 @@ export default function Home() {
     if (!supabase) return;
     if (item.source_type === "link" && item.source_url) { window.open(item.source_url, "_blank", "noopener,noreferrer"); return; }
     if (!item.storage_path) return;
-    const { data, error } = await supabase.storage.from("study-materials").createSignedUrl(item.storage_path, 60);
-    if (error) setNotice(error.message);
-    else window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+    const { data } = supabase.storage.from("study-materials").getPublicUrl(item.storage_path);
+    if (!data.publicUrl) {
+      setNotice("Could not create a link for this file. Please try again.");
+      return;
+    }
+    window.open(data.publicUrl, "_blank", "noopener,noreferrer");
   }
 
   if (!supabase) return <main className="setup"><div className="setup-card"><span className="brand-mark">E</span><h1>Connect your library</h1><p>Add your Supabase project URL and publishable key to the Vercel environment variables.</p><code>NEXT_PUBLIC_SUPABASE_URL</code><code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code></div></main>;
