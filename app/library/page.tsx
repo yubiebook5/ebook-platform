@@ -35,7 +35,7 @@ export default function Home() {
   const [activeCategory, setActiveCategory] = useState<Category | "All">("All");
   const [search, setSearch] = useState("");
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [authOpen, setAuthOpen] = useState(false);
+  
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
