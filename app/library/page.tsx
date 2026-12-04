@@ -35,6 +35,7 @@ export default function Home() {
   const [activeCategory, setActiveCategory] = useState<Category | "All">("All");
   const [search, setSearch] = useState("");
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [authOpen, setAuthOpen] = useState(false);
   
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const [email, setEmail] = useState("");
@@ -167,7 +168,7 @@ export default function Home() {
   if (!supabase) return <main className="setup"><div className="setup-card"><span className="brand-mark">E</span><h1>Connect your library</h1><p>Add your Supabase project URL and publishable key to the Vercel environment variables.</p><code>NEXT_PUBLIC_SUPABASE_URL</code><code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code></div></main>;
 
   return (
-    <main>
+    <main data-auth-open={authOpen}>
       <header className="topbar">
         <a className="brand" href="#"><span className="brand-mark">E</span><span>EBook<span className="brand-dot">.</span></span></a>
         <nav><a href="/">Home</a><a href="/library">Library</a></nav>
