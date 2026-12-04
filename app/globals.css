@@ -34,3 +34,6 @@
 :root[data-theme="dark"] .setup-card code{background:#26372c;color:#dce7dc}
 :root[data-theme="dark"] .theme-toggle{border:1px solid var(--line);border-radius:20px}
 @media(max-width:650px){.theme-toggle{font-size:10px;padding:9px 10px}}
+
+
+.login-page{min-height:100vh;display:flex;flex-direction:column}.login-wrap{flex:1;display:grid;place-items:center;padding:55px 20px}.login-card{width:min(100%,460px);box-shadow:0 15px 55px #24372c12}.login-card h2{font:40px 'Playfair Display',serif;margin:18px 0 8px}.login-card>p{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 22px}.login-card form{display:grid;gap:14px}.login-card label{display:grid;gap:7px;font-size:11px;font-weight:700;color:#536157}.login-card input{width:100%;border:1px solid #dedfd5;background:#fffefa;padding:12px;border-radius:4px;outline:none;font-size:12px;color:var(--ink)}.login-card input:focus{border-color:var(--green)}.login-notice{padding:10px 12px;background:#edf0e5;border-radius:4px}:root[data-theme="dark"] .login-card label{color:#c0cdc2}:root[data-theme="dark"] .login-card input{background:#111a16;border-color:#39483d;color:var(--ink)}:root[data-theme="dark"] .login-notice{background:#26372c;color:#dce7dc}
