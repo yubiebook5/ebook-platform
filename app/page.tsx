@@ -4,6 +4,25 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { CATEGORIES, Category, Material, supabase } from "@/lib/supabase";
 
 type User = { id: string; email?: string };
+
+const normalizeSearch = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+function editDistance(a: string, b: string): number {
+  if (Math.abs(a.length-b.length)>2) return 3;
+  const row=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){let diagonal=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const above=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,diagonal+(a[i-1]===b[j-1]?0:1));diagonal=above;}}
+  return row[b.length];
+}
+function scoreSearch(item: Material, query: string): number {
+  const title=normalizeSearch(item.title), desc=normalizeSearch(item.description??""), cat=normalizeSearch(item.category), file=normalizeSearch(item.file_name??"");
+  const fields=[title,desc,cat,file], q=normalizeSearch(query);
+  if(!q)return 1;if(title===q)return 100;if(title.startsWith(q))return 90;if(title.includes(q))return 80;if(fields.some(x=>x.includes(q)))return 65;
+  const tokens=query.toLowerCase().match(/[a-z0-9]+/g)??[];
+  const titleTokens=(item.title+" "+(item.file_name??"")).toLowerCase().match(/[a-z0-9]+/g)??[];
+  const all=tokens.every(token=>{const t=normalizeSearch(token);return fields.some(x=>x.includes(t))||titleTokens.some(word=>{const w=normalizeSearch(word);return w.startsWith(t)||(t.length>=4&&editDistance(w,t)<=(t.length>=7?2:1));});});
+  if(all)return 55;
+  return tokens.reduce((sum,token)=>{const t=normalizeSearch(token);const best=titleTokens.reduce((s,word)=>{const w=normalizeSearch(word);if(w===t)return Math.max(s,12);if(w.startsWith(t)||t.startsWith(w))return Math.max(s,8);if(t.length>=4&&editDistance(w,t)<=(t.length>=7?2:1))return Math.max(s,5);return s;},0);return sum+best;},0);
+}
+
 const prettyCategory = (category: string) => category
   .replace("ComputerAidedEngineeringDrawing(Caed)", "Computer Aided Engineering Drawing (CAED)")
   .replace("CRC(CareerReadinessClass)", "CRC · Career Readiness Class")
@@ -15,6 +34,7 @@ export default function Home() {
   const [materials, setMaterials] = useState<Material[]>([]);
   const [activeCategory, setActiveCategory] = useState<Category | "All">("All");
   const [search, setSearch] = useState("");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const [email, setEmail] = useState("");
@@ -40,6 +60,18 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const saved = window.localStorage.getItem("ebook-theme");
+    const initial = saved === "dark" ? "dark" : "light";
+    setTheme(initial);
+    document.documentElement.dataset.theme = initial;
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("ebook-theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
     if (!supabase) return;
     supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ? { id: data.session.user.id, email: data.session.user.email } : null));
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -49,12 +81,14 @@ export default function Home() {
     return () => listener.subscription.unsubscribe();
   }, [loadMaterials]);
 
-  const visibleMaterials = useMemo(() => materials.filter((item) => {
-    const categoryMatch = activeCategory === "All" || item.category === activeCategory;
-    const q = search.trim().toLowerCase();
-    const searchMatch = !q || item.title.toLowerCase().includes(q) || (item.description ?? "").toLowerCase().includes(q);
-    return categoryMatch && searchMatch;
-  }), [materials, activeCategory, search]);
+  const visibleMaterials = useMemo(() => {
+    const query = search.trim();
+    return materials.filter(item => activeCategory === "All" || item.category === activeCategory)
+      .map(item => ({ item, score: query ? scoreSearch(item, query) : 1 }))
+      .filter(result => result.score > 0)
+      .sort((a,b) => query ? b.score-a.score || new Date(b.item.created_at).getTime()-new Date(a.item.created_at).getTime() : new Date(b.item.created_at).getTime()-new Date(a.item.created_at).getTime())
+      .map(result => result.item);
+  }, [materials, activeCategory, search]);
 
   async function handleAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -137,7 +171,7 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="#"><span className="brand-mark">E</span><span>EBook<span className="brand-dot">.</span></span></a>
         <nav><a href="#library">Library</a><a href="#about">About</a></nav>
-        <div className="top-actions">
+        <div className="top-actions"><button className="button button-quiet theme-toggle" onClick={() => setTheme(current => current === "light" ? "dark" : "light")} aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}>{theme === "light" ? "☾ Dark" : "☀ Light"}</button>
           {user ? <><span className="user-email">{user.email}</span><button className="button button-quiet" onClick={signOut}>Sign out</button><button className="button button-primary" onClick={() => setUploadOpen(true)}>＋ Share material</button></>
             : <><button className="button button-quiet" onClick={() => { setAuthMode("login"); setAuthOpen(true); }}>Log in</button><button className="button button-primary" onClick={() => { setAuthMode("signup"); setAuthOpen(true); }}>Join EBook</button></>}
         </div>
@@ -156,8 +190,8 @@ export default function Home() {
 
       <section className="library-section" id="library">
         <div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> THE COMMUNITY SHELF</div><h2>Find your <em>next aha.</em></h2></div><p>Browse what’s been shared, or add something that helped you along the way.</p></div>
-        <div className="library-toolbar"><div className="category-scroll"><button className={activeCategory === "All" ? "category active" : "category"} onClick={() => setActiveCategory("All")}>All resources</button>{CATEGORIES.map((item) => <button key={item} className={activeCategory === item ? "category active" : "category"} onClick={() => setActiveCategory(item)}>{prettyCategory(item)}</button>)}</div><label className="search-box"><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search resources..." /></label></div>
-        <div className="results-line"><span>{visibleMaterials.length} {visibleMaterials.length === 1 ? "resource" : "resources"}</span><span>Newest first ↘</span></div>
+        <div className="library-toolbar"><div className="category-scroll"><button className={activeCategory === "All" ? "category active" : "category"} onClick={() => setActiveCategory("All")}>All resources</button>{CATEGORIES.map((item) => <button key={item} className={activeCategory === item ? "category active" : "category"} onClick={() => setActiveCategory(item)}>{prettyCategory(item)}</button>)}</div><label className="search-box"><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by title, topic, category..." /></label></div>
+        <div className="results-line"><span>{visibleMaterials.length} {visibleMaterials.length === 1 ? "resource" : "resources"}{search.trim() ? " · best matches" : ""}</span><span>{search.trim() ? "Relevance ↘" : "Newest first ↘"}</span></div>
         {visibleMaterials.length ? <div className="resource-grid">{visibleMaterials.map((item) => <article className="resource-card" key={item.id}><div className="resource-top"><span className="resource-type">{item.source_type === "file" ? "↧ FILE" : "↗ LINK"}</span><span className="resource-date">{new Date(item.created_at).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}</span></div><div className="resource-icon">{item.category === "Maths" ? "∑" : item.category === "Physics" ? "◉" : item.category.includes("Programming") ? "</>" : item.category.includes("Electrical") ? "ϟ" : item.category.includes("Mechanical") ? "⚙" : item.category.includes("CRC") ? "✳" : item.category.includes("ComputerAided") ? "⌘" : "✦"}</div><span className="resource-category">{prettyCategory(item.category)}</span><h3>{item.title}</h3><p>{item.description || "A resource shared by the EBook student community."}</p><button className="resource-open" onClick={() => void openMaterial(item)}>{item.source_type === "file" ? "Open material" : "Visit resource"} <span>↗</span></button></article>)}</div>
           : <div className="empty-state"><div className="empty-icon">⌕</div><h3>No resources just yet</h3><p>{search || activeCategory !== "All" ? "Try another search or category." : "The shelf is ready for its first contribution."}</p>{user && <button className="button button-primary" onClick={() => setUploadOpen(true)}>Share the first resource</button>}</div>}
       </section>
