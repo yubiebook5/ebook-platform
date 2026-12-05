@@ -160,7 +160,7 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="#"><span className="brand-mark">E</span><span>EBook<span className="brand-dot">.</span></span></a>
         <nav><a href="/">Home</a><a href="/catalogue">Book catalogue</a><a href="/library">Digital shelf</a></nav>
-        <div className="top-actions"><a className="button button-quiet theme-toggle" href="/login">Log in</a>
+        <div className="top-actions"><a className="button button-quiet" href="/login">Log in</a>
           {user ? <><span className="user-email">{user.email}</span><button className="button button-quiet" onClick={signOut}>Sign out</button><button className="button button-primary" onClick={() => setUploadOpen(true)}>＋ Share material</button></>
             : <><a className="button button-primary" href="/login">Join EBook</a></>}
         </div>
