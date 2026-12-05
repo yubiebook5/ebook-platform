@@ -331,3 +331,51 @@ footer .brand { color: var(--text-primary); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Dark palette overrides for legacy selectors retained by the original pages. */
+:root[data-theme="dark"] .topbar { background: #141C30; border-color: #2A3652; }
+:root[data-theme="dark"] .catalogue-hero,
+:root[data-theme="dark"] .my-library-activity,
+:root[data-theme="dark"] .staff-hero { background: #141C30; }
+:root[data-theme="dark"] .home-feature-links a,
+:root[data-theme="dark"] .physical-book-card,
+:root[data-theme="dark"] .activity-columns > div,
+:root[data-theme="dark"] .resource-card,
+:root[data-theme="dark"] .staff-panel,
+:root[data-theme="dark"] .setup-card { background: #1B2540; border-color: #2A3652; color: #F4F1FF; }
+:root[data-theme="dark"] .catalogue-filters select,
+:root[data-theme="dark"] .staff-form input,
+:root[data-theme="dark"] .staff-form textarea,
+:root[data-theme="dark"] .staff-record-actions input,
+:root[data-theme="dark"] .modal input,
+:root[data-theme="dark"] .modal textarea,
+:root[data-theme="dark"] .modal select,
+:root[data-theme="dark"] .login-card input { background: #0D1220; border-color: #2A3652; color: #F4F1FF; }
+:root[data-theme="dark"] .modal,
+:root[data-theme="dark"] .login-card { background: #1B2540; color: #F4F1FF; }
+:root[data-theme="dark"] .empty-state { background: #1B2540; border-color: #2A3652; }
+:root[data-theme="dark"] .join-banner { background: #141C30; color: #F4F1FF; border-color: #2A3652; }
+:root[data-theme="dark"] .join-banner p,
+:root[data-theme="dark"] .catalogue-hero > p,
+:root[data-theme="dark"] .staff-hero p,
+:root[data-theme="dark"] .hero-copy > p,
+:root[data-theme="dark"] .section-heading > p { color: #9AA7BD; }
+:root[data-theme="dark"] .home-feature-links b,
+:root[data-theme="dark"] .catalogue-hero h1 em,
+:root[data-theme="dark"] .catalogue-heading h2 em,
+:root[data-theme="dark"] .my-library-activity h2 em,
+:root[data-theme="dark"] .staff-hero h1 em,
+:root[data-theme="dark"] .hero h1 em,
+:root[data-theme="dark"] .section-heading h2 em { color: #927CFF; }
+:root[data-theme="dark"] .resource-icon,
+:root[data-theme="dark"] .physical-book-symbol { background: #202B49; color: #927CFF; }
+:root[data-theme="dark"] .availability.available { background: #1E3A35; color: #A7D8C2; }
+:root[data-theme="dark"] .availability.limited { background: #3A3325; color: #E4CA91; }
+:root[data-theme="dark"] .availability.issued { background: #3D2B36; color: #E6B0BC; }
+:root[data-theme="dark"] .source-toggle button { background: #202B49; color: #9AA7BD; }
+:root[data-theme="dark"] .source-toggle button.selected { background: #927CFF; color: #111426; border-color: #927CFF; }
+:root[data-theme="dark"] .login-notice,
+:root[data-theme="dark"] .setup-card code { background: #202B49; color: #F4F1FF; }
+:root[data-theme="dark"] .paper-note { background: #EEEAF8; }
+:root[data-theme="dark"] .paper-note b { color: #7658C9; }
