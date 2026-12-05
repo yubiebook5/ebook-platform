@@ -379,3 +379,35 @@ footer .brand { color: var(--text-primary); }
 :root[data-theme="dark"] .setup-card code { background: #202B49; color: #F4F1FF; }
 :root[data-theme="dark"] .paper-note { background: #EEEAF8; }
 :root[data-theme="dark"] .paper-note b { color: #7658C9; }
+
+
+/* Final Midnight Library correction: remove the original green palette from dark mode. */
+:root[data-theme="dark"] {
+  --ink: #F4F1FF;
+  --muted: #9AA7BD;
+  --paper: #0D1220;
+  --green: #927CFF;
+  --lime: #202B49;
+  --line: #2A3652;
+  --orange: #C5A66A;
+}
+:root[data-theme="dark"],
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .login-page,
+:root[data-theme="dark"] .catalogue-page,
+:root[data-theme="dark"] .staff-page {
+  background-color: #0D1220;
+  color: #F4F1FF;
+}
+:root[data-theme="dark"] .sun-disc { background: #202B49; }
+:root[data-theme="dark"] .book-back { background: #303B5D; color: #E2DEFF; }
+:root[data-theme="dark"] .book-mid { background: #7658C9; color: #FFFFFF; }
+:root[data-theme="dark"] .book-front { background: #141C30; color: #F4F1FF; }
+:root[data-theme="dark"] .paper-note { background: #1B2540; color: #F4F1FF; }
+:root[data-theme="dark"] .paper-note b { color: #927CFF; }
+:root[data-theme="dark"] .join-banner { background: #141C30; }
+:root[data-theme="dark"] .toast { background: #141C30; }
+:root[data-theme="dark"] .setup-card { background: #1B2540; }
+:root[data-theme="dark"] .resource-icon,
+:root[data-theme="dark"] .physical-book-symbol { background: #202B49; color: #927CFF; }
+:root[data-theme="dark"] .category.active { background: #927CFF; color: #111426; }
