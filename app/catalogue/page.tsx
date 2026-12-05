@@ -22,6 +22,20 @@ export default function CataloguePage() {
   const [notice, setNotice] = useState("");
   const [busyId, setBusyId] = useState("");
   const [loading, setLoading] = useState(true);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("ebook-theme") === "dark" ? "dark" : "light";
+    setTheme(savedTheme);
+    document.documentElement.dataset.theme = savedTheme;
+  }, []);
+
+  function toggleTheme() {
+    const nextTheme = theme === "light" ? "dark" : "light";
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem("ebook-theme", nextTheme);
+  }
 
   const loadBooks = useCallback(async () => {
     if (!supabase) return;
@@ -90,7 +104,7 @@ export default function CataloguePage() {
   const bookName = (id: string) => books.find(b => b.id === id)?.title ?? "Library book";
 
   return <main className="catalogue-page">
-    <header className="topbar"><Link className="brand" href="/"><span className="brand-mark">E</span><span>BMS EBook<span className="brand-dot">.</span></span></Link><nav><Link href="/">Home</Link><Link href="/library">Digital shelf</Link><Link href="/catalogue">Book catalogue</Link><Link href="/librarian">Staff console</Link></nav><div className="top-actions"><Link className="button button-quiet" href="/login">Log in</Link><Link className="button button-primary" href="/library">Explore e-books ↗</Link></div></header>
+    <header className="topbar"><Link className="brand" href="/"><span className="brand-mark">E</span><span>BMS EBook<span className="brand-dot">.</span></span></Link><nav><Link href="/">Home</Link><Link href="/library">Digital shelf</Link><Link href="/catalogue">Book catalogue</Link><Link href="/librarian">Staff console</Link></nav><div className="top-actions"><button className="button button-quiet theme-toggle" onClick={toggleTheme}>{theme === "light" ? "☾ Dark" : "☀ Light"}</button><Link className="button button-quiet" href="/login">Log in</Link><Link className="button button-primary" href="/library">Explore e-books ↗</Link></div></header>
     <section className="catalogue-hero"><div className="eyebrow"><span className="eyebrow-line"/> COLLEGE LIBRARY · LIVE CATALOGUE</div><h1>Find the book.<br/><em>Skip the wasted trip.</em></h1><p>Check the catalogue before visiting the library. See how many copies are available, where to find them, and request a reservation online.</p><div className="catalogue-proof"><span>↻ Availability updates live</span><span>◷ Check anytime</span><span>⌖ Shelf locations</span></div></section>
     <section className="catalogue-content">
       <div className="catalogue-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> PHYSICAL BOOKS</div><h2>Library <em>catalogue.</em></h2></div><span className="catalogue-count">{books.length} {books.length === 1 ? "book" : "books"} listed</span></div>
