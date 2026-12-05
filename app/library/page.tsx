@@ -35,7 +35,6 @@ export default function Home() {
   const [materials, setMaterials] = useState<Material[]>([]);
   const [activeCategory, setActiveCategory] = useState<Category | "All">("All");
   const [search, setSearch] = useState("");
-  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [authOpen, setAuthOpen] = useState(false);
   
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
@@ -60,18 +59,6 @@ export default function Home() {
     if (error) setNotice(error.message);
     else setMaterials((data ?? []) as Material[]);
   }, []);
-
-  useEffect(() => {
-    const saved = window.localStorage.getItem("ebook-theme");
-    const initial = saved === "dark" ? "dark" : "light";
-    setTheme(initial);
-    document.documentElement.dataset.theme = initial;
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem("ebook-theme", theme);
-  }, [theme]);
 
   useEffect(() => {
     if (!supabase) return;
@@ -173,7 +160,7 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="#"><span className="brand-mark">E</span><span>EBook<span className="brand-dot">.</span></span></a>
         <nav><a href="/">Home</a><a href="/catalogue">Book catalogue</a><a href="/library">Digital shelf</a></nav>
-        <div className="top-actions"><a className="button button-quiet theme-toggle" href="/login">Log in</a><button className="button button-quiet theme-toggle" onClick={() => setTheme(current => current === "light" ? "dark" : "light")} aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}>{theme === "light" ? "☾ Dark" : "☀ Light"}</button>
+        <div className="top-actions"><a className="button button-quiet theme-toggle" href="/login">Log in</a>
           {user ? <><span className="user-email">{user.email}</span><button className="button button-quiet" onClick={signOut}>Sign out</button><button className="button button-primary" onClick={() => setUploadOpen(true)}>＋ Share material</button></>
             : <><a className="button button-primary" href="/login">Join EBook</a></>}
         </div>
