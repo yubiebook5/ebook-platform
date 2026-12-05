@@ -34,10 +34,11 @@ export default function LibrarianPage() {
     const [b,r,l,q]=await Promise.all([
       supabase.from("library_books").select("id,title,author,total_copies,available_copies").order("title"),
       supabase.from("book_reservations").select("id,book_id,student_id,status,created_at").in("status",["pending","approved"]).order("created_at"),
-      supabase.from("library_loans").select("id,book_id,student_id,due_at,issued_at").is("returned_at",null).order("due_at")
+      supabase.from("library_loans").select("id,book_id,student_id,due_at,issued_at").is("returned_at",null).order("due_at"),
+      supabase.from("book_requests").select("id,requester_name,requester_email,book_title,author,notes,status,created_at").order("created_at",{ascending:false})
     ]);
-    if(b.error||r.error||l.error)setNotice(b.error?.message||r.error?.message||l.error?.message||"Could not load library records.");
-    setBooks((b.data??[]) as Book[]);setReservations((r.data??[]) as Reservation[]);setLoans((l.data??[]) as Loan[]);
+    if(b.error||r.error||l.error||q.error)setNotice(b.error?.message||r.error?.message||l.error?.message||q.error?.message||"Could not load library records.");
+    setBooks((b.data??[]) as Book[]);setReservations((r.data??[]) as Reservation[]);setLoans((l.data??[]) as Loan[]);setBookRequests((q.data??[]) as BookRequest[]);
   },[]);
 
   useEffect(()=>{
