@@ -24,7 +24,9 @@ function scoreSearch(item: Material, query: string): number {
   return tokens.reduce((sum,token)=>{const t=normalizeSearch(token);const best=titleTokens.reduce((s,word)=>{const w=normalizeSearch(word);if(w===t)return Math.max(s,12);if(w.startsWith(t)||t.startsWith(w))return Math.max(s,8);if(t.length>=4&&editDistance(w,t)<=(t.length>=7?2:1))return Math.max(s,5);return s;},0);return sum+best;},0);
 }
 
-const formatFileSize = (bytes: number) => bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;\n\nconst prettyCategory = (category: string) => category
+const formatFileSize = (bytes: number) => bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+
+const prettyCategory = (category: string) => category
   .replace("ComputerAidedEngineeringDrawing(Caed)", "Computer Aided Engineering Drawing (CAED)")
   .replace("CRC(CareerReadinessClass)", "CRC · Career Readiness Class")
   .replace("ProgrammingInC(PSC)", "Programming in C (PSC)")
