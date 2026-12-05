@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { CATEGORIES, Category, Material, supabase } from "@/lib/supabase";
 
 type User = { id: string; email?: string };
