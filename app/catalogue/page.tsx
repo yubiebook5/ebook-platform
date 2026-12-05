@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
@@ -87,7 +87,7 @@ export default function CataloguePage() {
     setBusyId("");
   }
 
-  const bookName = (id: string) => books.find(b => b.id === id)?.title ?? "Library book";\n\n  async function submitBookRequest(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    if (!supabase) return;\n    setRequestBusy(true);\n    const { error } = await supabase.from("book_requests").insert({\n      requester_name: requestName.trim(), requester_email: requestEmail.trim(),\n      book_title: requestTitle.trim(), author: requestAuthor.trim() || null, notes: requestNotes.trim() || null,\n    });\n    setRequestBusy(false);\n    if (error) setNotice("Could not submit your request. Please try again.");\n    else { setRequestOpen(false); setRequestName(""); setRequestEmail(""); setRequestTitle(""); setRequestAuthor(""); setRequestNotes(""); setNotice("Book request sent. Thank you — the library team can review it."); }\n  }
+  const bookName = (id: string) => books.find(b => b.id === id)?.title ?? "Library book";\n\n  async function submitBookRequest(event: FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    if (!supabase) return;\n    setRequestBusy(true);\n    const { error } = await supabase.from("book_requests").insert({\n      requester_name: requestName.trim(), requester_email: requestEmail.trim(),\n      book_title: requestTitle.trim(), author: requestAuthor.trim() || null, notes: requestNotes.trim() || null,\n    });\n    setRequestBusy(false);\n    if (error) setNotice("Could not submit your request. Please try again.");\n    else { setRequestOpen(false); setRequestName(""); setRequestEmail(""); setRequestTitle(""); setRequestAuthor(""); setRequestNotes(""); setNotice("Book request sent. Thank you — the library team can review it."); }\n  }
 
   return <main className="catalogue-page">
     <header className="topbar"><Link className="brand" href="/"><span className="brand-mark">E</span><span>BMS EBook<span className="brand-dot">.</span></span></Link><nav><Link href="/">Home</Link><Link href="/catalogue">Book catalogue</Link><Link href="/library">Digital shelf</Link></nav><div className="top-actions"><Link className="button button-quiet" href="/login">Log in</Link><Link className="button button-primary" href="/library">Explore e-books ↗</Link></div></header>
