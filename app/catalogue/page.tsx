@@ -21,7 +21,14 @@ export default function CataloguePage() {
   const [subject, setSubject] = useState("All");
   const [notice, setNotice] = useState("");
   const [busyId, setBusyId] = useState("");
-  const [loading, setLoading] = useState(true);\n  const [requestOpen, setRequestOpen] = useState(false);\n  const [requestName, setRequestName] = useState("");\n  const [requestEmail, setRequestEmail] = useState("");\n  const [requestTitle, setRequestTitle] = useState("");\n  const [requestAuthor, setRequestAuthor] = useState("");\n  const [requestNotes, setRequestNotes] = useState("");\n  const [requestBusy, setRequestBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [requestOpen, setRequestOpen] = useState(false);
+  const [requestName, setRequestName] = useState("");
+  const [requestEmail, setRequestEmail] = useState("");
+  const [requestTitle, setRequestTitle] = useState("");
+  const [requestAuthor, setRequestAuthor] = useState("");
+  const [requestNotes, setRequestNotes] = useState("");
+  const [requestBusy, setRequestBusy] = useState(false);
 
   const loadBooks = useCallback(async () => {
     if (!supabase) return;
@@ -87,7 +94,20 @@ export default function CataloguePage() {
     setBusyId("");
   }
 
-  const bookName = (id: string) => books.find(b => b.id === id)?.title ?? "Library book";\n\n  async function submitBookRequest(event: FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    if (!supabase) return;\n    setRequestBusy(true);\n    const { error } = await supabase.from("book_requests").insert({\n      requester_name: requestName.trim(), requester_email: requestEmail.trim(),\n      book_title: requestTitle.trim(), author: requestAuthor.trim() || null, notes: requestNotes.trim() || null,\n    });\n    setRequestBusy(false);\n    if (error) setNotice("Could not submit your request. Please try again.");\n    else { setRequestOpen(false); setRequestName(""); setRequestEmail(""); setRequestTitle(""); setRequestAuthor(""); setRequestNotes(""); setNotice("Book request sent. Thank you — the library team can review it."); }\n  }
+  const bookName = (id: string) => books.find(b => b.id === id)?.title ?? "Library book";
+
+  async function submitBookRequest(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase) return;
+    setRequestBusy(true);
+    const { error } = await supabase.from("book_requests").insert({
+      requester_name: requestName.trim(), requester_email: requestEmail.trim(),
+      book_title: requestTitle.trim(), author: requestAuthor.trim() || null, notes: requestNotes.trim() || null,
+    });
+    setRequestBusy(false);
+    if (error) setNotice("Could not submit your request. Please try again.");
+    else { setRequestOpen(false); setRequestName(""); setRequestEmail(""); setRequestTitle(""); setRequestAuthor(""); setRequestNotes(""); setNotice("Book request sent. Thank you — the library team can review it."); }
+  }
 
   return <main className="catalogue-page">
     <header className="topbar"><Link className="brand" href="/"><span className="brand-mark">E</span><span>BMS EBook<span className="brand-dot">.</span></span></Link><nav><Link href="/">Home</Link><Link href="/catalogue">Book catalogue</Link><Link href="/library">Digital shelf</Link></nav><div className="top-actions"><Link className="button button-quiet" href="/login">Log in</Link><Link className="button button-primary" href="/library">Explore e-books ↗</Link></div></header>
@@ -103,6 +123,7 @@ export default function CataloguePage() {
     </section>
     {userId&&<section className="my-library-activity"><div className="eyebrow"><span className="eyebrow-line"/> YOUR LIBRARY ACCOUNT</div><h2>My <em>activity.</em></h2><div className="activity-columns"><div><h3>Reservation requests</h3>{reservations.length?reservations.map(r=><div className="activity-row" key={r.id}><span>{bookName(r.book_id)}</span><span className={"activity-status "+r.status}>{r.status}</span>{["pending","approved"].includes(r.status)&&<button onClick={()=>void cancelReservation(r.id)} disabled={busyId===r.id}>Cancel</button>}</div>):<p className="activity-empty">No reservation requests yet.</p>}</div><div><h3>Borrowed books & due dates</h3>{loans.filter(l=>!l.returned_at).length?loans.filter(l=>!l.returned_at).map(l=><div className="activity-row" key={l.id}><span>{bookName(l.book_id)}</span><span>Due {new Date(l.due_at).toLocaleDateString()}</span></div>):<p className="activity-empty">No active loans recorded.</p>}</div></div></section>}
     <footer><Link className="brand" href="/"><span className="brand-mark">E</span><span>BMS EBook<span className="brand-dot">.</span></span></Link><span>Find it before you walk there.</span><span>© {new Date().getFullYear()} BMS EBook</span></footer>
-    {requestOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setRequestOpen(false); }}><section className="modal"><button className="modal-close" onClick={() => setRequestOpen(false)}>×</button><div className="eyebrow"><span className="eyebrow-line"/> STUDENT BOOK REQUEST</div><h2>What would you like <em>to read?</em></h2><p>Send the library team a request. They can review it while the catalogue is being populated.</p><form onSubmit={submitBookRequest}><label>Your name<input required minLength={2} maxLength={100} value={requestName} onChange={e=>setRequestName(e.target.value)} /></label><label>Email address<input type="email" required maxLength={254} value={requestEmail} onChange={e=>setRequestEmail(e.target.value)} /></label><label>Book title<input required minLength={2} maxLength={200} value={requestTitle} onChange={e=>setRequestTitle(e.target.value)} /></label><label>Author (optional)<input value={requestAuthor} onChange={e=>setRequestAuthor(e.target.value)} /></label><label>Additional details (optional)<textarea rows={3} value={requestNotes} onChange={e=>setRequestNotes(e.target.value)} /></label><button className="button button-primary button-full" disabled={requestBusy}>{requestBusy ? "Sending…" : "Send book request ↗"}</button></form></section></div>}\n    {notice&&<div className="toast" role="status"><span>{notice}</span><button onClick={()=>setNotice("")}>×</button></div>}
+    {requestOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setRequestOpen(false); }}><section className="modal"><button className="modal-close" onClick={() => setRequestOpen(false)}>×</button><div className="eyebrow"><span className="eyebrow-line"/> STUDENT BOOK REQUEST</div><h2>What would you like <em>to read?</em></h2><p>Send the library team a request. They can review it while the catalogue is being populated.</p><form onSubmit={submitBookRequest}><label>Your name<input required minLength={2} maxLength={100} value={requestName} onChange={e=>setRequestName(e.target.value)} /></label><label>Email address<input type="email" required maxLength={254} value={requestEmail} onChange={e=>setRequestEmail(e.target.value)} /></label><label>Book title<input required minLength={2} maxLength={200} value={requestTitle} onChange={e=>setRequestTitle(e.target.value)} /></label><label>Author (optional)<input value={requestAuthor} onChange={e=>setRequestAuthor(e.target.value)} /></label><label>Additional details (optional)<textarea rows={3} value={requestNotes} onChange={e=>setRequestNotes(e.target.value)} /></label><button className="button button-primary button-full" disabled={requestBusy}>{requestBusy ? "Sending…" : "Send book request ↗"}</button></form></section></div>}
+    {notice&&<div className="toast" role="status"><span>{notice}</span><button onClick={()=>setNotice("")}>×</button></div>}
   </main>;
 }
