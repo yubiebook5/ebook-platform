@@ -183,7 +183,7 @@ body {
   transition: background-color .22s ease, color .22s ease;
 }
 body, body * {
-  transition-property: background-color, border-color, color, box-shadow;
+  transition-property: background-color, border-color, color, box-shadow, transform;
   transition-duration: .2s;
   transition-timing-function: ease;
 }
