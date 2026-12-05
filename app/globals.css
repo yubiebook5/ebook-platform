@@ -411,3 +411,26 @@ footer .brand { color: var(--text-primary); }
 :root[data-theme="dark"] .resource-icon,
 :root[data-theme="dark"] .physical-book-symbol { background: #202B49; color: #927CFF; }
 :root[data-theme="dark"] .category.active { background: #927CFF; color: #111426; }
+
+
+/* Soft rounded corners for resource and catalogue item cards. */
+.resource-card,
+.physical-book-card,
+.home-feature-links a {
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+.resource-card:hover,
+.physical-book-card:hover,
+.home-feature-links a:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+@media (prefers-reduced-motion: reduce) {
+  .resource-card,
+  .physical-book-card,
+  .home-feature-links a {
+    transition: none;
+  }
+}
