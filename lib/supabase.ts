@@ -26,7 +26,8 @@ export type Material = {
   source_type: "file" | "link";
   source_url: string | null;
   storage_path: string | null;
-  file_name: string | null;\n  file_size_bytes?: number | null;
+  file_name: string | null;
+  file_size_bytes?: number | null;
   uploaded_by: string;
   created_at: string;
 };
