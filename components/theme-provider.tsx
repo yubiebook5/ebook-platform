@@ -11,6 +11,14 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
     const saved = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
     setTheme(saved);
     document.documentElement.dataset.theme = saved;
+    const syncTheme = (event: StorageEvent) => {
+      if (event.key !== "ebook-theme") return;
+      const next = event.newValue === "dark" ? "dark" : "light";
+      setTheme(next);
+      document.documentElement.dataset.theme = next;
+    };
+    window.addEventListener("storage", syncTheme);
+    return () => window.removeEventListener("storage", syncTheme);
   }, []);
 
   function toggleTheme() {
