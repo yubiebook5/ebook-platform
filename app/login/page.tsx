@@ -105,7 +105,7 @@ export default function LoginPage() {
       <header className="topbar">
         <Link className="brand" href="/">
           <span className="brand-mark">E</span>
-          <span>Book<span className="brand-dot">.</span></span>
+          <span>Book</span>
         </Link>
         <nav>
           <Link href="/">Home</Link>
@@ -175,7 +175,7 @@ export default function LoginPage() {
       <footer>
         <Link className="brand" href="/">
           <span className="brand-mark">E</span>
-          <span>Book<span className="brand-dot">.</span></span>
+          <span>Book</span>
         </Link>
         <span>Built for curious minds. Shared by students.</span>
         <span>© {new Date().getFullYear()} Book</span>
