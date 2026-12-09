@@ -1241,3 +1241,58 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
 .home-hero .book-front b {
   display: none !important;
 }
+
+
+/* Polished study-file picker */
+.file-picker {
+  display: grid;
+  gap: 11px;
+  padding: 17px 18px;
+  border: 1px dashed #8c91a8;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(146,124,255,.08), rgba(146,124,255,.025));
+  color: var(--ink);
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.file-picker:focus-within {
+  border-color: #927cff;
+  background: rgba(146,124,255,.09);
+  box-shadow: 0 0 0 3px rgba(146,124,255,.12);
+}
+.file-picker input[type="file"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+}
+.file-picker input[type="file"]::file-selector-button {
+  margin: 0 12px 0 0;
+  padding: 10px 15px;
+  border: 1px solid rgba(146,124,255,.45);
+  border-radius: 8px;
+  background: #25213f;
+  color: #fff;
+  font: 600 11px 'Poppins', sans-serif;
+  letter-spacing: .01em;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.file-picker input[type="file"]::file-selector-button:hover {
+  background: #3a315f;
+  border-color: #927cff;
+}
+.file-picker input[type="file"]::file-selector-button:active {
+  transform: translateY(1px);
+}
+.file-picker small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
