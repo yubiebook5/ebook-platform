@@ -1197,3 +1197,26 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   background: radial-gradient(circle at 38% 32%, rgba(85,150,160,.16), rgba(85,150,160,.025) 68%, transparent 70%);
   border-color: rgba(49,112,125,.13);
 }
+
+
+/* Keep the reminder on the third book cover; the separate fourth card is removed. */
+.home-hero .book-front {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 17px;
+  padding: 25px 20px 25px 27px;
+  text-align: left;
+}
+.home-hero .book-front-kicker {
+  color: #AFC0D5;
+  font: 500 8px 'Poppins', sans-serif;
+  letter-spacing: 1.4px;
+  line-height: 1.5;
+}
+.home-hero .book-front b {
+  display: block;
+  color: #A99AFF;
+  font: 500 22px/1.2 'Poppins', sans-serif;
+  letter-spacing: -.6px;
+}
