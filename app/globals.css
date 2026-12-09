@@ -530,3 +530,79 @@ footer .brand { color: var(--text-primary); }
 @media (max-width: 650px) {
   .home-feature-links a > span { font-size: 12px; }
 }
+
+
+/* Dual-path sign-in: college Google accounts and external email accounts. */
+.login-card .auth-option-heading {
+  margin: 18px 0 10px;
+  color: var(--text-secondary, #737d75);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.35px;
+}
+.login-card .google-signin-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+}
+.login-card .auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 4px;
+  color: var(--text-secondary, #737d75);
+  font: 10px 'DM Mono', monospace;
+}
+.login-card .auth-divider::before,
+.login-card .auth-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--border, #e6e5dc);
+}
+.login-card .auth-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 4px;
+  margin-bottom: 16px;
+  border-radius: 7px;
+  background: var(--surface-soft, #eeeee6);
+}
+.login-card .auth-mode-switch button {
+  border: 0;
+  border-radius: 5px;
+  padding: 10px;
+  background: transparent;
+  color: var(--text-secondary, #737d75);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.login-card .auth-mode-switch button.active {
+  background: var(--surface, #fffefa);
+  color: var(--text-primary, #202d29);
+  box-shadow: 0 1px 5px #00000012;
+}
+.login-card .email-auth-form { gap: 12px; }
+.login-card .button-secondary {
+  background: var(--surface-soft, #eeeee6);
+  color: var(--text-primary, #202d29);
+  border: 1px solid var(--border, #e6e5dc);
+}
+:root[data-theme="dark"] .login-card .auth-mode-switch {
+  background: #111a2b;
+}
+:root[data-theme="dark"] .login-card .auth-mode-switch button.active {
+  background: #293653;
+  color: #f4f1ff;
+}
+:root[data-theme="dark"] .login-card .button-secondary {
+  background: #293653;
+  color: #f4f1ff;
+  border-color: #3a4969;
+}
+:root[data-theme="dark"] .login-card .auth-divider::before,
+:root[data-theme="dark"] .login-card .auth-divider::after {
+  background: #2a3652;
+}
