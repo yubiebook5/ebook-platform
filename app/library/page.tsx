@@ -42,8 +42,11 @@ export default function Home() {
   const updateCategoryOverflow = useCallback(() => {
     const element = categoryScrollRef.current;
     if (!element) return;
-    setCategoryHasMoreRight(element.scrollLeft + element.clientWidth < element.scrollWidth - 2);
-    setCategoryHasMoreLeft(element.scrollLeft > 2);
+    const maxScrollLeft = Math.max(0, element.scrollWidth - element.clientWidth);
+    const scrollLeft = Math.min(maxScrollLeft, Math.max(0, element.scrollLeft));
+    // Ignore tiny sub-pixel/overscroll movement at either endpoint to prevent edge-fade flicker.
+    setCategoryHasMoreRight(maxScrollLeft - scrollLeft > 8);
+    setCategoryHasMoreLeft(scrollLeft > 8);
   }, []);
 
   useEffect(() => {
