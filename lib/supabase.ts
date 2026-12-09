@@ -24,6 +24,7 @@ export type Material = {
   description: string | null;
   category: Category;
   source_type: "file" | "link";
+  material_type: "PDF" | "Notes";
   source_url: string | null;
   storage_path: string | null;
   file_name: string | null;
