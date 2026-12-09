@@ -1422,3 +1422,21 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   .sort-control { justify-content: space-between; }
   .sort-control select { flex: 1; }
 }
+
+
+
+/* Center the Digital Shelf search field between the result count and sort control. */
+.results-line {
+  grid-template-columns: minmax(max-content, 1fr) minmax(260px, min(42vw, 520px)) minmax(max-content, 1fr);
+}
+.results-count { justify-self: start; }
+.results-search { justify-self: center; width: 100%; max-width: 520px; }
+.sort-control { justify-self: end; }
+@media (max-width: 760px) {
+  .results-line { grid-template-columns: minmax(0, 1fr); }
+  .results-count, .results-search, .sort-control { justify-self: stretch; }
+  .results-search { max-width: none; }
+}
+/* Keep the expanded VTU CSE subject list touch-scrollable. */
+.library-toolbar .category-scroll { gap: 9px; scrollbar-width: thin; }
+.library-toolbar .category-scroll .category { flex: 0 0 auto; }
