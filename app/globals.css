@@ -1010,3 +1010,49 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   .profile-wrap { padding: 52px 0 70px; }
   .profile-save { width: 100%; }
 }
+
+
+/* Digital shelf resource subtopics: separate PDF and Notes filters. */
+.resource-subtopics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 10px;
+}
+.resource-subtopics button {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 9px 16px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font: 600 11px 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.resource-subtopics button:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+.resource-subtopics button.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.resource-material-type {
+  display: inline-flex;
+  align-items: center;
+  min-height: 23px;
+  padding: 4px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font: 600 9px 'Poppins', sans-serif;
+  letter-spacing: .2px;
+}
+:root[data-theme="dark"] .resource-material-type {
+  color: #8DE1E5;
+  border-color: #397F8A;
+  background: #173B46;
+}
