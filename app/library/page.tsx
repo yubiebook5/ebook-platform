@@ -68,6 +68,7 @@ export default function Home() {
     };
   }, [updateCategoryOverflow]);
   const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState<"upvotes" | "newest" | "oldest" | "title-asc" | "title-desc">("upvotes");
   const [authOpen, setAuthOpen] = useState(false);
   
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
@@ -181,12 +182,21 @@ export default function Home() {
 
   const visibleMaterials = useMemo(() => {
     const query = search.trim();
-    return materials.filter(item => (activeCategory === "All" || item.category === activeCategory) && (activeMaterialType === "All" || item.material_type === activeMaterialType))
+    return materials
+      .filter(item => (activeCategory === "All" || item.category === activeCategory) && (activeMaterialType === "All" || item.material_type === activeMaterialType))
       .map(item => ({ item, score: query ? scoreSearch(item, query) : 1 }))
       .filter(result => result.score > 0)
-      .sort((a,b) => query ? b.score-a.score || (upvoteCounts[b.item.id] ?? 0)-(upvoteCounts[a.item.id] ?? 0) || new Date(b.item.created_at).getTime()-new Date(a.item.created_at).getTime() : (upvoteCounts[b.item.id] ?? 0)-(upvoteCounts[a.item.id] ?? 0) || new Date(b.item.created_at).getTime()-new Date(a.item.created_at).getTime())
+      .sort((a, b) => {
+        const dateA = new Date(a.item.created_at).getTime();
+        const dateB = new Date(b.item.created_at).getTime();
+        if (sortBy === "upvotes") return (upvoteCounts[b.item.id] ?? 0) - (upvoteCounts[a.item.id] ?? 0) || dateB - dateA;
+        if (sortBy === "newest") return dateB - dateA;
+        if (sortBy === "oldest") return dateA - dateB;
+        if (sortBy === "title-asc") return a.item.title.localeCompare(b.item.title);
+        return b.item.title.localeCompare(a.item.title);
+      })
       .map(result => result.item);
-  }, [materials, activeCategory, activeMaterialType, search, upvoteCounts]);
+  }, [materials, activeCategory, activeMaterialType, search, upvoteCounts, sortBy]);
 
   async function handleAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -277,8 +287,8 @@ export default function Home() {
 
 <section className="library-section" id="library">
         <div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> THE COMMUNITY SHELF</div><h2>Explore the <em>digital shelf</em></h2></div><p>Browse what’s been shared, or add something that helped you along the way.</p><Link className="button button-quiet" href="/catalogue">Looking for a physical book? Check availability ↗</Link></div>
-        <div className="resource-subtopics" role="group" aria-label="Filter resources by type"><button className={activeMaterialType === "All" ? "active" : ""} onClick={() => setActiveMaterialType("All")}>All types</button><button className={activeMaterialType === "PDF" ? "active" : ""} onClick={() => setActiveMaterialType("PDF")}>PDF</button><button className={activeMaterialType === "Notes" ? "active" : ""} onClick={() => setActiveMaterialType("Notes")}>Notes</button></div><div className="library-toolbar"><div ref={categoryScrollRef} onScroll={updateCategoryOverflow} className={`category-scroll${categoryHasMoreRight ? " has-more-right" : ""}${categoryHasMoreLeft ? " has-more-left" : ""}`}><button className={activeCategory === "All" ? "category active" : "category"} onClick={() => setActiveCategory("All")}>All resources</button>{CATEGORIES.map((item) => <button key={item} className={activeCategory === item ? "category active" : "category"} onClick={() => setActiveCategory(item)}>{prettyCategory(item)}</button>)}</div><label className="search-box"><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by title, topic, category..." /></label></div>
-        <div className="results-line"><span>{visibleMaterials.length} {visibleMaterials.length === 1 ? "resource" : "resources"}{search.trim() ? " · best matches" : ""}</span><span>{search.trim() ? "Relevance ↘" : "Newest first ↘"}</span></div>
+        <div className="resource-subtopics" role="group" aria-label="Filter resources by type"><button className={activeMaterialType === "All" ? "active" : ""} onClick={() => setActiveMaterialType("All")}>All types</button><button className={activeMaterialType === "PDF" ? "active" : ""} onClick={() => setActiveMaterialType("PDF")}>PDF</button><button className={activeMaterialType === "Notes" ? "active" : ""} onClick={() => setActiveMaterialType("Notes")}>Notes</button></div><div className="library-toolbar"><div ref={categoryScrollRef} onScroll={updateCategoryOverflow} className={`category-scroll${categoryHasMoreRight ? " has-more-right" : ""}${categoryHasMoreLeft ? " has-more-left" : ""}`}><button className={activeCategory === "All" ? "category active" : "category"} onClick={() => setActiveCategory("All")}>All resources</button>{CATEGORIES.map((item) => <button key={item} className={activeCategory === item ? "category active" : "category"} onClick={() => setActiveCategory(item)}>{prettyCategory(item)}</button>)}</div></div>
+        <div className="results-line"><span className="results-count">{visibleMaterials.length} {visibleMaterials.length === 1 ? "resource" : "resources"}</span><label className="search-box results-search"><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search resources..." /></label><label className="sort-control"><span>Sort by</span><select value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)}><option value="upvotes">Most upvoted</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title-asc">Title A–Z</option><option value="title-desc">Title Z–A</option></select></label></div>
         {visibleMaterials.length ? <div className="resource-grid">{visibleMaterials.map((item) => <article className="resource-card" key={item.id}><div className="resource-top"><span className="resource-type">{item.source_type === "file" ? "↧ FILE" : "↗ LINK"}</span><span className="resource-date">{new Date(item.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</span></div><div className="resource-icon">{item.category === "Maths" ? "∑" : item.category === "Physics" ? "◉" : item.category.includes("Programming") ? "</>" : item.category.includes("Electrical") ? "ϟ" : item.category.includes("Mechanical") ? "⚙" : item.category.includes("CRC") ? "✳" : item.category.includes("ComputerAided") ? "⌘" : "✦"}</div><div className="resource-meta"><span className="resource-category">{prettyCategory(item.category)}</span><span className="resource-material-type">{item.material_type || "Notes"}</span><span className="resource-format">{item.source_type === "link" ? "LINK" : (item.file_name?.split(".").pop() || "FILE").toUpperCase()}</span>{item.file_size_bytes ? <span className="resource-size">{formatFileSize(item.file_size_bytes)}</span> : null}</div><div className="resource-contributor"><span>Shared by</span><strong>{contributors[item.uploaded_by] || "Student contributor"}</strong></div><h3>{item.title}</h3><p>{item.description || "A resource shared by the EBook student community."}</p><div className="resource-card-actions"><button className="resource-open" onClick={() => void openMaterial(item)}>{item.source_type === "file" ? "Open material" : "Visit resource"} <span>↗</span></button><button className={`resource-upvote${myUpvotes.has(item.id) ? " is-upvoted" : ""}`} aria-pressed={myUpvotes.has(item.id)} title={user ? (myUpvotes.has(item.id) ? "Remove your upvote" : "Upvote this resource") : "Sign in to upvote"} disabled={votingMaterial === item.id} onClick={() => void toggleUpvote(item)}><span aria-hidden="true">▲</span> {upvoteCounts[item.id] ?? 0} Upvote</button></div></article>)}</div>
           : <div className="empty-state"><div className="empty-icon">⌕</div><h3>No resources just yet</h3><p>{search || activeCategory !== "All" ? "Try another search or category." : "The shelf is ready for its first contribution."}</p>{user && <button className="button button-primary" onClick={() => setUploadOpen(true)}>Share the first resource</button>}</div>}
       </section>
