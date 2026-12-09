@@ -833,3 +833,40 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     padding: 7px 9px;
   }
 }
+
+
+/* Keep the resource action row inside narrow cards without clipping the upvote control. */
+.resource-card {
+  min-width: 0;
+}
+.resource-card-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.resource-card-actions .resource-open {
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 10px;
+}
+.resource-upvote {
+  min-width: 0;
+  max-width: 100%;
+  padding: 7px 8px;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 9px;
+}
+@media (max-width: 380px) {
+  .resource-card-actions {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+  .resource-card-actions .resource-open,
+  .resource-card-actions .resource-upvote {
+    justify-content: center;
+    width: 100%;
+  }
+}
