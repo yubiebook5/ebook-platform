@@ -160,7 +160,7 @@ export default function Home() {
   return (
     <main data-auth-open={authOpen}>
       <header className="topbar">
-        <a className="brand" href="#"><span className="brand-mark">E</span><span>Book<span className="brand-dot">.</span></span></a>
+        <a className="brand" href="#"><span className="brand-mark">E</span><span>Book</span></a>
         <nav><a href="/">Home</a><a href="/catalogue">Book catalogue</a><a href="/library">Digital shelf</a></nav>
         <div className="top-actions"><a className="button button-quiet" href="/login">Log in</a>
           {user ? <><span className="user-email">{user.email}</span><button className="button button-quiet" onClick={signOut}>Sign out</button><button className="button button-primary" onClick={() => setUploadOpen(true)}>＋ Share material</button></>
@@ -176,7 +176,7 @@ export default function Home() {
           : <div className="empty-state"><div className="empty-icon">⌕</div><h3>No resources just yet</h3><p>{search || activeCategory !== "All" ? "Try another search or category." : "The shelf is ready for its first contribution."}</p>{user && <button className="button button-primary" onClick={() => setUploadOpen(true)}>Share the first resource</button>}</div>}
       </section>
 
-<footer><a className="brand" href="#"><span className="brand-mark">E</span><span>EBook<span className="brand-dot">.</span></span></a><span>Built for curious minds. Shared by students.</span><span>© {new Date().getFullYear()} EBook</span></footer>
+<footer><a className="brand" href="#"><span className="brand-mark">E</span><span>EBook</span></a><span>Built for curious minds. Shared by students.</span><span>© {new Date().getFullYear()} EBook</span></footer>
 
       {notice && <div className="toast" role="status"><span>{notice}</span><button onClick={() => setNotice("")}>×</button></div>}
 
