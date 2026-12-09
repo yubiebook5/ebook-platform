@@ -767,3 +767,69 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
 .library-toolbar .category-scroll .category {
   scroll-snap-align: none;
 }
+
+
+/* Community attribution and positive-only resource voting. */
+.resource-contributor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 9px 0 2px;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+.resource-contributor strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.resource-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.resource-card-actions .resource-open {
+  margin-top: 0;
+}
+.resource-upvote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.resource-upvote span {
+  font-size: 9px;
+}
+.resource-upvote:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.resource-upvote.is-upvoted {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.resource-upvote:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+@media (max-width: 650px) {
+  .resource-card-actions {
+    gap: 8px;
+  }
+  .resource-upvote {
+    padding: 7px 9px;
+  }
+}
