@@ -11,6 +11,7 @@ export default function ProfilePage() {
   const [displayName, setDisplayName] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
 
@@ -45,6 +46,18 @@ export default function ProfilePage() {
     void loadProfile();
     return () => { active = false; };
   }, [router]);
+
+  async function signOut() {
+    if (!supabase) return;
+    setSigningOut(true);
+    const { error: signOutError } = await supabase.auth.signOut();
+    if (signOutError) {
+      setError(signOutError.message);
+      setSigningOut(false);
+      return;
+    }
+    router.replace("/");
+  }
 
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -103,6 +116,7 @@ export default function ProfilePage() {
                 {error && <p className="profile-error" role="alert">{error}</p>}
                 {notice && <p className="profile-success" role="status">{notice}</p>}
                 <button className="button button-primary profile-save" type="submit" disabled={saving}>{saving ? "Saving…" : "Save display name"}</button>
+                <button className="button button-quiet profile-save" type="button" onClick={() => void signOut()} disabled={signingOut}>{signingOut ? "Signing out…" : "Sign out"}</button>
               </form>
             </>
           )}
