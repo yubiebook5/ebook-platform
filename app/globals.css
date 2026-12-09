@@ -1356,3 +1356,23 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   .topbar nav a { padding-left: 6px; padding-right: 6px; font-size: 12px; }
   .top-actions { gap: 6px; }
 }
+
+
+/* Keep page-specific header actions on the far right, clear of centered navigation. */
+.topbar > .top-actions {
+  justify-self: end;
+  margin-left: 28px;
+  gap: 12px;
+}
+@media (max-width: 1100px) and (min-width: 651px) {
+  .topbar > .top-actions {
+    margin-left: 18px;
+    gap: 8px;
+  }
+}
+@media (max-width: 650px) {
+  .topbar > .top-actions {
+    margin-left: 12px;
+    gap: 8px;
+  }
+}
