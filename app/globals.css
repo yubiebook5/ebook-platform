@@ -930,3 +930,14 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     justify-content: center;
   }
 }
+
+
+/* Keep the primary resource button label crisp white on its purple accent background. */
+.resource-card-actions .resource-open,
+.resource-card-actions .resource-open:hover,
+.resource-card-actions .resource-open:focus-visible {
+  color: #FFFFFF !important;
+}
+.resource-card-actions .resource-open span {
+  color: inherit !important;
+}
