@@ -718,3 +718,20 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   .library-toolbar .category-scroll { scroll-behavior: auto; }
   .library-toolbar .category-scroll .category { transition: none; }
 }
+
+
+/* Only fade the category carousel edge while more subjects remain off-screen. */
+.library-toolbar .category-scroll {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.library-toolbar .category-scroll.has-more-right {
+  mask-image: linear-gradient(to right, #000 0%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 94%, transparent 100%);
+}
+@media (max-width: 650px) {
+  .library-toolbar .category-scroll.has-more-right {
+    mask-image: linear-gradient(to right, #000 0%, #000 96%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 96%, transparent 100%);
+  }
+}
