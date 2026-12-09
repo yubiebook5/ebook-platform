@@ -1056,3 +1056,144 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   border-color: #397F8A;
   background: #173B46;
 }
+
+
+/* Homepage hero artwork refinement: cleaner layering, stronger depth, and responsive balance. */
+.home-hero .hero-art {
+  width: min(100%, 520px);
+  height: 390px;
+  max-width: 520px;
+  isolation: isolate;
+  transform: translateY(2px);
+}
+.home-hero .sun-disc {
+  width: 300px;
+  height: 300px;
+  left: 104px;
+  top: 42px;
+  background: radial-gradient(circle at 38% 32%, rgba(85,214,210,.20), rgba(85,214,210,.035) 68%, transparent 70%);
+  border: 1px solid rgba(85,214,210,.14);
+  filter: blur(.2px);
+}
+.home-hero .book {
+  bottom: auto;
+  display: flex;
+  border-radius: 7px 15px 15px 7px;
+  box-shadow: 12px 22px 36px rgba(0,0,0,.24), inset 7px 0 10px rgba(255,255,255,.055), inset -2px 0 4px rgba(0,0,0,.12);
+  font: 600 12px/1.9 'Poppins', sans-serif;
+  letter-spacing: 2.3px;
+  text-shadow: 0 1px 8px rgba(0,0,0,.12);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.home-hero .book::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255,255,255,.16);
+}
+.home-hero .book-back {
+  width: 158px;
+  height: 292px;
+  left: 64px;
+  top: 73px;
+  bottom: auto;
+  transform: rotate(-11deg);
+  color: #F1F2FF;
+  background: linear-gradient(145deg, #343E60, #202941);
+  z-index: 1;
+}
+.home-hero .book-mid {
+  width: 170px;
+  height: 326px;
+  left: 184px;
+  top: 23px;
+  bottom: auto;
+  transform: rotate(7deg);
+  color: #E9FFFF;
+  background: linear-gradient(145deg, #4D9AA0, #286C79);
+  z-index: 2;
+}
+.home-hero .book-front {
+  width: 166px;
+  height: 294px;
+  left: 292px;
+  top: 75px;
+  bottom: auto;
+  transform: rotate(13deg);
+  color: #F4F1FF;
+  background: linear-gradient(145deg, #202A45, #111827);
+  z-index: 3;
+}
+.home-hero .paper-note {
+  z-index: 4;
+  width: 190px;
+  height: 220px;
+  right: -2px;
+  top: 26px;
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 3px;
+  transform: rotate(6deg);
+  background: linear-gradient(145deg, #202A45, #151D31);
+  box-shadow: 0 18px 38px rgba(0,0,0,.28);
+}
+.home-hero .paper-kicker {
+  color: #AAB5CF;
+  font: 500 9px 'Poppins', sans-serif;
+  letter-spacing: 1.6px;
+}
+.home-hero .paper-note b {
+  margin-top: 22px;
+  color: #A99AFF;
+  font: 500 27px/1.16 'Poppins', sans-serif;
+  letter-spacing: -.8px;
+}
+.home-hero .paper-star,
+.home-hero .art-spark {
+  color: #72DCD7;
+}
+.home-hero .paper-star { font-size: 23px; }
+.home-hero .art-spark {
+  z-index: 5;
+  left: 42px;
+  top: 54px;
+  font-size: 34px;
+}
+@media (hover: hover) and (min-width: 900px) {
+  .home-hero .hero-art:hover .book-back { transform: translate(-3px, -3px) rotate(-13deg); }
+  .home-hero .hero-art:hover .book-mid { transform: translateY(-5px) rotate(8deg); }
+  .home-hero .hero-art:hover .book-front { transform: translate(4px, -3px) rotate(14deg); }
+}
+@media (max-width: 1050px) {
+  .home-hero .hero-art { transform: scale(.9); transform-origin: center; }
+}
+@media (max-width: 760px) {
+  .home-hero .hero-art {
+    width: min(100%, 430px);
+    height: 330px;
+    transform: scale(.88);
+    transform-origin: top center;
+    margin: 0 auto -28px;
+  }
+  .home-hero .book-back { left: 24px; top: 72px; }
+  .home-hero .book-mid { left: 128px; top: 20px; }
+  .home-hero .book-front { left: 224px; top: 72px; }
+  .home-hero .paper-note { right: -7px; top: 22px; }
+}
+@media (max-width: 430px) {
+  .home-hero .hero-art {
+    transform: scale(.72);
+    transform-origin: top left;
+    width: 520px;
+    max-width: none;
+    margin-left: calc((100% - 374px) / 2);
+    margin-bottom: -86px;
+  }
+}
+:root[data-theme="light"] .home-hero .sun-disc {
+  background: radial-gradient(circle at 38% 32%, rgba(85,150,160,.16), rgba(85,150,160,.025) 68%, transparent 70%);
+  border-color: rgba(49,112,125,.13);
+}
