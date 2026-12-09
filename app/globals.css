@@ -735,3 +735,24 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     -webkit-mask-image: linear-gradient(to right, #000 0%, #000 96%, transparent 100%);
   }
 }
+
+
+/* Fade both ends of the digital shelf category carousel according to scroll position. */
+.library-toolbar .category-scroll.has-more-left:not(.has-more-right) {
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 100%);
+}
+.library-toolbar .category-scroll.has-more-left.has-more-right {
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+@media (max-width: 650px) {
+  .library-toolbar .category-scroll.has-more-left:not(.has-more-right) {
+    mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 100%);
+  }
+  .library-toolbar .category-scroll.has-more-left.has-more-right {
+    mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  }
+}
