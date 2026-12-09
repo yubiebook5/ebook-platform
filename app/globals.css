@@ -756,3 +756,14 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
   }
 }
+
+
+/* Prevent endpoint snap-back and overscroll from briefly reactivating edge fades. */
+.library-toolbar .category-scroll {
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  overscroll-behavior-x: contain;
+}
+.library-toolbar .category-scroll .category {
+  scroll-snap-align: none;
+}
