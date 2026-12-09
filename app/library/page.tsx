@@ -177,9 +177,9 @@ export default function Home() {
     return materials.filter(item => activeCategory === "All" || item.category === activeCategory)
       .map(item => ({ item, score: query ? scoreSearch(item, query) : 1 }))
       .filter(result => result.score > 0)
-      .sort((a,b) => query ? b.score-a.score || new Date(b.item.created_at).getTime()-new Date(a.item.created_at).getTime() : new Date(b.item.created_at).getTime()-new Date(a.item.created_at).getTime())
+      .sort((a,b) => query ? b.score-a.score || (upvoteCounts[b.item.id] ?? 0)-(upvoteCounts[a.item.id] ?? 0) || new Date(b.item.created_at).getTime()-new Date(a.item.created_at).getTime() : (upvoteCounts[b.item.id] ?? 0)-(upvoteCounts[a.item.id] ?? 0) || new Date(b.item.created_at).getTime()-new Date(a.item.created_at).getTime())
       .map(result => result.item);
-  }, [materials, activeCategory, search]);
+  }, [materials, activeCategory, search, upvoteCounts]);
 
   async function handleAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
