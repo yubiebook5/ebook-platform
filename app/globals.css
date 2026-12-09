@@ -510,3 +510,23 @@ footer .brand { color: var(--text-primary); }
   border-color: #55D6D2;
   color: #8DE1E5;
 }
+
+
+/* Make the homepage section identifiers easier to notice. */
+.home-feature-links a > span {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 1.15px;
+  line-height: 1.3;
+  color: var(--accent);
+  text-shadow: 0 2px 14px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+:root[data-theme="dark"] .home-feature-links a > span {
+  color: #55D6D2;
+  text-shadow: 0 2px 16px rgba(85, 214, 210, .2);
+}
+@media (max-width: 650px) {
+  .home-feature-links a > span { font-size: 12px; }
+}
