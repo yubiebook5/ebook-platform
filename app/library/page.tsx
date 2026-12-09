@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { CATEGORIES, Category, Material, supabase } from "@/lib/supabase";
 
@@ -36,6 +36,26 @@ export default function Home() {
   const [user, setUser] = useState<User | null>(null);
   const [materials, setMaterials] = useState<Material[]>([]);
   const [activeCategory, setActiveCategory] = useState<Category | "All">("All");
+  const categoryScrollRef = useRef<HTMLDivElement | null>(null);
+  const [categoryHasMoreRight, setCategoryHasMoreRight] = useState(false);
+  const updateCategoryOverflow = useCallback(() => {
+    const element = categoryScrollRef.current;
+    if (!element) return;
+    setCategoryHasMoreRight(element.scrollLeft + element.clientWidth < element.scrollWidth - 2);
+  }, []);
+
+  useEffect(() => {
+    const element = categoryScrollRef.current;
+    if (!element) return;
+    updateCategoryOverflow();
+    const observer = new ResizeObserver(updateCategoryOverflow);
+    observer.observe(element);
+    window.addEventListener("resize", updateCategoryOverflow);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateCategoryOverflow);
+    };
+  }, [updateCategoryOverflow]);
   const [search, setSearch] = useState("");
   const [authOpen, setAuthOpen] = useState(false);
   
@@ -170,7 +190,7 @@ export default function Home() {
 
 <section className="library-section" id="library">
         <div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> THE COMMUNITY SHELF</div><h2>Find your <em>next aha.</em></h2></div><p>Browse what’s been shared, or add something that helped you along the way.</p><Link className="button button-quiet" href="/catalogue">Looking for a physical book? Check availability ↗</Link></div>
-        <div className="library-toolbar"><div className="category-scroll"><button className={activeCategory === "All" ? "category active" : "category"} onClick={() => setActiveCategory("All")}>All resources</button>{CATEGORIES.map((item) => <button key={item} className={activeCategory === item ? "category active" : "category"} onClick={() => setActiveCategory(item)}>{prettyCategory(item)}</button>)}</div><label className="search-box"><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by title, topic, category..." /></label></div>
+        <div className="library-toolbar"><div ref={categoryScrollRef} onScroll={updateCategoryOverflow} className={`category-scroll${categoryHasMoreRight ? " has-more-right" : ""}`}><button className={activeCategory === "All" ? "category active" : "category"} onClick={() => setActiveCategory("All")}>All resources</button>{CATEGORIES.map((item) => <button key={item} className={activeCategory === item ? "category active" : "category"} onClick={() => setActiveCategory(item)}>{prettyCategory(item)}</button>)}</div><label className="search-box"><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by title, topic, category..." /></label></div>
         <div className="results-line"><span>{visibleMaterials.length} {visibleMaterials.length === 1 ? "resource" : "resources"}{search.trim() ? " · best matches" : ""}</span><span>{search.trim() ? "Relevance ↘" : "Newest first ↘"}</span></div>
         {visibleMaterials.length ? <div className="resource-grid">{visibleMaterials.map((item) => <article className="resource-card" key={item.id}><div className="resource-top"><span className="resource-type">{item.source_type === "file" ? "↧ FILE" : "↗ LINK"}</span><span className="resource-date">{new Date(item.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</span></div><div className="resource-icon">{item.category === "Maths" ? "∑" : item.category === "Physics" ? "◉" : item.category.includes("Programming") ? "</>" : item.category.includes("Electrical") ? "ϟ" : item.category.includes("Mechanical") ? "⚙" : item.category.includes("CRC") ? "✳" : item.category.includes("ComputerAided") ? "⌘" : "✦"}</div><div className="resource-meta"><span className="resource-category">{prettyCategory(item.category)}</span><span className="resource-format">{item.source_type === "link" ? "LINK" : (item.file_name?.split(".").pop() || "FILE").toUpperCase()}</span>{item.file_size_bytes ? <span className="resource-size">{formatFileSize(item.file_size_bytes)}</span> : null}</div><h3>{item.title}</h3><p>{item.description || "A resource shared by the EBook student community."}</p><button className="resource-open" onClick={() => void openMaterial(item)}>{item.source_type === "file" ? "Open material" : "Visit resource"} <span>↗</span></button></article>)}</div>
           : <div className="empty-state"><div className="empty-icon">⌕</div><h3>No resources just yet</h3><p>{search || activeCategory !== "All" ? "Try another search or category." : "The shelf is ready for its first contribution."}</p>{user && <button className="button button-primary" onClick={() => setUploadOpen(true)}>Share the first resource</button>}</div>}
