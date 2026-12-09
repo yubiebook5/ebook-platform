@@ -627,3 +627,9 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   font-family: 'Poppins', sans-serif !important;
   font-style: normal;
 }
+
+
+/* Give the homepage 24/7 digital-access figure a cool mint-teal accent in dark mode. */
+:root[data-theme="dark"] .home-stats > div:first-child > strong {
+  color: #8DE1E5;
+}
