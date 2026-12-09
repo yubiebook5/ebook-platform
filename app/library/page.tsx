@@ -270,7 +270,7 @@ export default function Home() {
         <a className="brand" href="#"><span className="brand-mark">E</span><span>Book</span></a>
         <nav><a href="/">Home</a><a href="/catalogue">Book catalogue</a><a href="/library" aria-current="page">Digital shelf</a><a href="/profile">Profile</a></nav>
         <div className="top-actions">
-          {user ? <><span className="user-email">{user.email}</span><button className="button button-quiet" onClick={signOut}>Sign out</button><button className="button button-primary" onClick={() => setUploadOpen(true)}>＋ Share material</button></>
+          {user ? <button className="button button-primary" onClick={() => setUploadOpen(true)}>＋ Share material</button>
             : authReady ? <><a className="button button-quiet" href="/login">Log in</a><a className="button button-primary" href="/login">Join EBook</a></> : null}
         </div>
       </header>
