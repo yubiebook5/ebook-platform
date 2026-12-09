@@ -1296,3 +1296,52 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+
+
+/* Keep the primary page navigation in a fixed four-column layout. */
+.topbar nav {
+  display: grid;
+  grid-template-columns: 76px 142px 128px 76px;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 6px;
+  min-width: 0;
+}
+.topbar nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  white-space: nowrap;
+  text-align: center;
+  transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+.topbar nav a:hover {
+  color: var(--green);
+  background: rgba(49, 91, 72, .07);
+}
+.topbar nav a[aria-current="page"] {
+  color: #44377f;
+  background: #e9e5ff;
+  border-color: #d8d0ff;
+  font-weight: 700;
+}
+:root[data-theme="dark"] .topbar nav a[aria-current="page"] {
+  color: #e5ddff;
+  background: #302b50;
+  border-color: #514678;
+}
+:root[data-theme="dark"] .topbar nav a:hover {
+  color: #e5ddff;
+  background: rgba(146, 124, 255, .12);
+}
+@media (max-width: 1100px) and (min-width: 651px) {
+  .topbar { padding-left: 3%; padding-right: 3%; }
+  .topbar nav { grid-template-columns: 64px 124px 112px 64px; gap: 3px; }
+  .topbar nav a { padding-left: 6px; padding-right: 6px; font-size: 12px; }
+  .top-actions { gap: 6px; }
+}
