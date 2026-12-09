@@ -870,3 +870,63 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     width: 100%;
   }
 }
+
+
+/* Make the primary resource action a solid, left-aligned button that stays within its card. */
+.resource-card-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: start;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.resource-card-actions .resource-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 1;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 18%, transparent);
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+.resource-card-actions .resource-open:hover {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.resource-card-actions .resource-open span {
+  margin: 0;
+  flex: 0 0 auto;
+}
+.resource-card-actions .resource-upvote {
+  justify-self: end;
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 380px) {
+  .resource-card-actions {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .resource-card-actions .resource-open {
+    width: fit-content;
+    justify-content: center;
+  }
+}
