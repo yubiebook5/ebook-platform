@@ -633,3 +633,10 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
 :root[data-theme="dark"] .home-stats > div:first-child > strong {
   color: #8DE1E5;
 }
+
+
+/* Apply the mint-teal accent consistently to all homepage statistic figures in dark mode. */
+:root[data-theme="dark"] .home-stats .stats-strip strong,
+:root[data-theme="dark"] .home-stats strong {
+  color: #8DE1E5;
+}
