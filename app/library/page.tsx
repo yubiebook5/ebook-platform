@@ -30,7 +30,8 @@ const prettyCategory = (category: string) => category
   .replace("ComputerAidedEngineeringDrawing(Caed)", "Computer Aided Engineering Drawing (CAED)")
   .replace("CRC(CareerReadinessClass)", "CRC · Career Readiness Class")
   .replace("ProgrammingInC(PSC)", "Programming in C (PSC)")
-  .replace(/([a-z])([A-Z])/g, "$1 $2");
+  .replace(/\s+/g, " ")
+  .trim();
 
 export default function Home() {
   const [user, setUser] = useState<User | null>(null);
