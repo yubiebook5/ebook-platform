@@ -119,7 +119,7 @@ export default function LoginPage() {
       <div className="login-wrap">
         <section className="modal login-card">
           <div className="eyebrow"><span className="eyebrow-line" /> YOUR STUDY COMMUNITY</div>
-          <h2>Welcome to Book.</h2>
+          <h2>Welcome to Book</h2>
           <p>College members can use their college Google account. Everyone else can create a regular account with email and password.</p>
 
           <div className="auth-option-heading">COLLEGE MEMBERS</div>
