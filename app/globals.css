@@ -472,3 +472,41 @@ footer .brand { color: var(--text-primary); }
 :root[data-theme="dark"] .resource-size { color: #E3E8F8; border-color: #657394; }
 :root[data-theme="dark"] .resource-category { background: #303B5D; }
 .empty-state .button { margin-top: 8px; }
+
+
+/* Dark theme accent refinement: replace amber/gold with cyan-teal and mint-blue. */
+:root[data-theme="dark"] {
+  --gold: #55D6D2;
+  --orange: #55D6D2;
+  --success-bg: #173B46;
+  --success-text: #9BE8D9;
+  --warning-bg: #173B46;
+  --warning-text: #8DE1E5;
+  --accent: #927CFF;
+  --accent-hover: #A594FF;
+  --focus-ring: rgba(85, 214, 210, .38);
+}
+:root[data-theme="dark"] .brand-dot,
+:root[data-theme="dark"] .eyebrow-line,
+:root[data-theme="dark"] .global-theme-toggle span:first-child,
+:root[data-theme="dark"] .paper-star,
+:root[data-theme="dark"] .art-spark,
+:root[data-theme="dark"] .home-feature-links span {
+  color: #55D6D2;
+}
+:root[data-theme="dark"] .eyebrow-line { background: #55D6D2; }
+:root[data-theme="dark"] .book-mid {
+  background: #238F98;
+  color: #E8FFFF;
+}
+:root[data-theme="dark"] .paper-kicker { color: #9AA7BD; }
+:root[data-theme="dark"] .availability.limited {
+  background: #173B46;
+  color: #8DE1E5;
+}
+:root[data-theme="dark"] .activity-status.pending { color: #8DE1E5; }
+:root[data-theme="dark"] .catalogue-proof { color: #9AA7BD; }
+:root[data-theme="dark"] .global-theme-toggle:hover {
+  border-color: #55D6D2;
+  color: #8DE1E5;
+}
