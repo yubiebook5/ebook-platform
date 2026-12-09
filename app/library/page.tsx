@@ -34,6 +34,7 @@ const prettyCategory = (category: string) => category
 
 export default function Home() {
   const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
   const [materials, setMaterials] = useState<Material[]>([]);
   const [contributors, setContributors] = useState<Record<string, string>>({});
   const [upvoteCounts, setUpvoteCounts] = useState<Record<string, number>>({});
@@ -95,9 +96,13 @@ export default function Home() {
 
   useEffect(() => {
     if (!supabase) return;
-    supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ? { id: data.session.user.id, email: data.session.user.email } : null));
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user ? { id: data.session.user.id, email: data.session.user.email } : null);
+      setAuthReady(true);
+    });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ? { id: session.user.id, email: session.user.email } : null);
+      setAuthReady(true);
     });
     void loadMaterials();
     return () => listener.subscription.unsubscribe();
@@ -264,9 +269,9 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="#"><span className="brand-mark">E</span><span>Book</span></a>
         <nav><a href="/">Home</a><a href="/catalogue">Book catalogue</a><a href="/library" aria-current="page">Digital shelf</a><a href="/profile">Profile</a></nav>
-        <div className="top-actions"><a className="button button-quiet" href="/login">Log in</a>
+        <div className="top-actions">
           {user ? <><span className="user-email">{user.email}</span><button className="button button-quiet" onClick={signOut}>Sign out</button><button className="button button-primary" onClick={() => setUploadOpen(true)}>＋ Share material</button></>
-            : <><a className="button button-primary" href="/login">Join EBook</a></>}
+            : authReady ? <><a className="button button-quiet" href="/login">Log in</a><a className="button button-primary" href="/login">Join EBook</a></> : null}
         </div>
       </header>
 
