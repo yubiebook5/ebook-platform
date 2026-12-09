@@ -35,6 +35,10 @@ const prettyCategory = (category: string) => category
 export default function Home() {
   const [user, setUser] = useState<User | null>(null);
   const [materials, setMaterials] = useState<Material[]>([]);
+  const [contributors, setContributors] = useState<Record<string, string>>({});
+  const [upvoteCounts, setUpvoteCounts] = useState<Record<string, number>>({});
+  const [myUpvotes, setMyUpvotes] = useState<Set<string>>(new Set());
+  const [votingMaterial, setVotingMaterial] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<Category | "All">("All");
   const categoryScrollRef = useRef<HTMLDivElement | null>(null);
   const [categoryHasMoreRight, setCategoryHasMoreRight] = useState(false);
@@ -96,6 +100,77 @@ export default function Home() {
     void loadMaterials();
     return () => listener.subscription.unsubscribe();
   }, [loadMaterials]);
+
+  useEffect(() => {
+    if (!supabase || materials.length === 0) {
+      setContributors({});
+      setUpvoteCounts({});
+      setMyUpvotes(new Set());
+      return;
+    }
+    let active = true;
+    const materialIds = [...new Set(materials.map((item) => item.id))];
+    const uploaderIds = [...new Set(materials.map((item) => item.uploaded_by))];
+    Promise.all([
+      supabase.from("profiles").select("id,display_name").in("id", uploaderIds),
+      supabase.from("reading_material_upvotes").select("material_id,user_id").in("material_id", materialIds),
+    ]).then(([profileResult, voteResult]) => {
+      if (!active) return;
+      if (profileResult.error) {
+        setNotice("Could not load contributor names.");
+      } else {
+        const names: Record<string, string> = {};
+        for (const profile of profileResult.data ?? []) {
+          names[profile.id] = profile.display_name?.trim() || "Student contributor";
+        }
+        setContributors(names);
+      }
+      if (voteResult.error) {
+        setNotice("Could not load resource upvotes.");
+      } else {
+        const counts: Record<string, number> = {};
+        const mine = new Set<string>();
+        for (const vote of voteResult.data ?? []) {
+          counts[vote.material_id] = (counts[vote.material_id] ?? 0) + 1;
+          if (user?.id === vote.user_id) mine.add(vote.material_id);
+        }
+        setUpvoteCounts(counts);
+        setMyUpvotes(mine);
+      }
+    });
+    return () => { active = false; };
+  }, [materials, user?.id]);
+
+  async function toggleUpvote(item: Material) {
+    if (!supabase) return;
+    if (!user) {
+      window.location.href = "/login";
+      return;
+    }
+    if (votingMaterial === item.id) return;
+    const alreadyUpvoted = myUpvotes.has(item.id);
+    setVotingMaterial(item.id);
+    try {
+      const result = alreadyUpvoted
+        ? await supabase.from("reading_material_upvotes").delete().eq("material_id", item.id).eq("user_id", user.id)
+        : await supabase.from("reading_material_upvotes").insert({ material_id: item.id, user_id: user.id });
+      if (result.error) throw result.error;
+      setMyUpvotes((current) => {
+        const next = new Set(current);
+        if (alreadyUpvoted) next.delete(item.id);
+        else next.add(item.id);
+        return next;
+      });
+      setUpvoteCounts((current) => ({
+        ...current,
+        [item.id]: Math.max(0, (current[item.id] ?? 0) + (alreadyUpvoted ? -1 : 1)),
+      }));
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Could not update your upvote.");
+    } finally {
+      setVotingMaterial(null);
+    }
+  }
 
   const visibleMaterials = useMemo(() => {
     const query = search.trim();
@@ -197,7 +272,7 @@ export default function Home() {
         <div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> THE COMMUNITY SHELF</div><h2>Explore the <em>digital shelf</em></h2></div><p>Browse what’s been shared, or add something that helped you along the way.</p><Link className="button button-quiet" href="/catalogue">Looking for a physical book? Check availability ↗</Link></div>
         <div className="library-toolbar"><div ref={categoryScrollRef} onScroll={updateCategoryOverflow} className={`category-scroll${categoryHasMoreRight ? " has-more-right" : ""}${categoryHasMoreLeft ? " has-more-left" : ""}`}><button className={activeCategory === "All" ? "category active" : "category"} onClick={() => setActiveCategory("All")}>All resources</button>{CATEGORIES.map((item) => <button key={item} className={activeCategory === item ? "category active" : "category"} onClick={() => setActiveCategory(item)}>{prettyCategory(item)}</button>)}</div><label className="search-box"><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by title, topic, category..." /></label></div>
         <div className="results-line"><span>{visibleMaterials.length} {visibleMaterials.length === 1 ? "resource" : "resources"}{search.trim() ? " · best matches" : ""}</span><span>{search.trim() ? "Relevance ↘" : "Newest first ↘"}</span></div>
-        {visibleMaterials.length ? <div className="resource-grid">{visibleMaterials.map((item) => <article className="resource-card" key={item.id}><div className="resource-top"><span className="resource-type">{item.source_type === "file" ? "↧ FILE" : "↗ LINK"}</span><span className="resource-date">{new Date(item.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</span></div><div className="resource-icon">{item.category === "Maths" ? "∑" : item.category === "Physics" ? "◉" : item.category.includes("Programming") ? "</>" : item.category.includes("Electrical") ? "ϟ" : item.category.includes("Mechanical") ? "⚙" : item.category.includes("CRC") ? "✳" : item.category.includes("ComputerAided") ? "⌘" : "✦"}</div><div className="resource-meta"><span className="resource-category">{prettyCategory(item.category)}</span><span className="resource-format">{item.source_type === "link" ? "LINK" : (item.file_name?.split(".").pop() || "FILE").toUpperCase()}</span>{item.file_size_bytes ? <span className="resource-size">{formatFileSize(item.file_size_bytes)}</span> : null}</div><h3>{item.title}</h3><p>{item.description || "A resource shared by the EBook student community."}</p><button className="resource-open" onClick={() => void openMaterial(item)}>{item.source_type === "file" ? "Open material" : "Visit resource"} <span>↗</span></button></article>)}</div>
+        {visibleMaterials.length ? <div className="resource-grid">{visibleMaterials.map((item) => <article className="resource-card" key={item.id}><div className="resource-top"><span className="resource-type">{item.source_type === "file" ? "↧ FILE" : "↗ LINK"}</span><span className="resource-date">{new Date(item.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</span></div><div className="resource-icon">{item.category === "Maths" ? "∑" : item.category === "Physics" ? "◉" : item.category.includes("Programming") ? "</>" : item.category.includes("Electrical") ? "ϟ" : item.category.includes("Mechanical") ? "⚙" : item.category.includes("CRC") ? "✳" : item.category.includes("ComputerAided") ? "⌘" : "✦"}</div><div className="resource-meta"><span className="resource-category">{prettyCategory(item.category)}</span><span className="resource-format">{item.source_type === "link" ? "LINK" : (item.file_name?.split(".").pop() || "FILE").toUpperCase()}</span>{item.file_size_bytes ? <span className="resource-size">{formatFileSize(item.file_size_bytes)}</span> : null}</div><div className="resource-contributor"><span>Shared by</span><strong>{contributors[item.uploaded_by] || "Student contributor"}</strong></div><h3>{item.title}</h3><p>{item.description || "A resource shared by the EBook student community."}</p><div className="resource-card-actions"><button className="resource-open" onClick={() => void openMaterial(item)}>{item.source_type === "file" ? "Open material" : "Visit resource"} <span>↗</span></button><button className={`resource-upvote${myUpvotes.has(item.id) ? " is-upvoted" : ""}`} aria-pressed={myUpvotes.has(item.id)} title={user ? (myUpvotes.has(item.id) ? "Remove your upvote" : "Upvote this resource") : "Sign in to upvote"} disabled={votingMaterial === item.id} onClick={() => void toggleUpvote(item)}><span aria-hidden="true">▲</span> {upvoteCounts[item.id] ?? 0} Upvote</button></div></article>)}</div>
           : <div className="empty-state"><div className="empty-icon">⌕</div><h3>No resources just yet</h3><p>{search || activeCategory !== "All" ? "Try another search or category." : "The shelf is ready for its first contribution."}</p>{user && <button className="button button-primary" onClick={() => setUploadOpen(true)}>Share the first resource</button>}</div>}
       </section>
 
