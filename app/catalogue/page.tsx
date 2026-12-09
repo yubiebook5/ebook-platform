@@ -17,6 +17,7 @@ export default function CataloguePage() {
   const [reservations, setReservations] = useState<Reservation[]>([]);
   const [loans, setLoans] = useState<Loan[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
+  const [authReady, setAuthReady] = useState(false);
   const [search, setSearch] = useState("");
   const [subject, setSubject] = useState("All");
   const [notice, setNotice] = useState("");
@@ -56,11 +57,13 @@ export default function CataloguePage() {
     supabase.auth.getSession().then(({ data }) => {
       const id = data.session?.user.id ?? null;
       setUserId(id);
+      setAuthReady(true);
       if (id) void loadMyActivity(id);
     });
     const { data: auth } = supabase.auth.onAuthStateChange((_event, session) => {
       const id = session?.user.id ?? null;
       setUserId(id);
+      setAuthReady(true);
       if (id) void loadMyActivity(id); else { setReservations([]); setLoans([]); }
     });
     const channel = supabase.channel("physical-library-live")
@@ -110,7 +113,7 @@ export default function CataloguePage() {
   }
 
   return <main className="catalogue-page">
-    <header className="topbar"><Link className="brand" href="/"><span className="brand-mark">E</span><span>Book</span></Link><nav><Link href="/">Home</Link><Link href="/catalogue" aria-current="page">Book catalogue</Link><Link href="/library">Digital shelf</Link><Link href="/profile">Profile</Link></nav><div className="top-actions"><Link className="button button-quiet" href="/login">Log in</Link><Link className="button button-primary" href="/library">Explore e-books ↗</Link></div></header>
+    <header className="topbar"><Link className="brand" href="/"><span className="brand-mark">E</span><span>Book</span></Link><nav><Link href="/">Home</Link><Link href="/catalogue" aria-current="page">Book catalogue</Link><Link href="/library">Digital shelf</Link><Link href="/profile">Profile</Link></nav><div className="top-actions">{!authReady || !userId ? <Link className="button button-quiet" href="/login">Log in</Link> : null}<Link className="button button-primary" href="/library">Explore e-books ↗</Link></div></header>
     <section className="catalogue-hero"><div className="eyebrow"><span className="eyebrow-line"/> COLLEGE LIBRARY · LIVE CATALOGUE</div><h1>Find the book<br/><em>Skip the wasted trip</em></h1><p>Check the catalogue before visiting the library. See how many copies are available, where to find them, and request a reservation online.</p><div className="catalogue-proof"><span>↻ Availability updates live</span><span>◷ Check anytime</span><span>⌖ Shelf locations</span></div></section>
     <section className="catalogue-content">
       <div className="catalogue-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> PHYSICAL BOOKS</div><h2>Library <em>catalogue</em></h2></div><span className="catalogue-count">{books.length} {books.length === 1 ? "book" : "books"} listed</span></div>
