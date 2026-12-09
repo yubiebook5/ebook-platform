@@ -1220,3 +1220,24 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   font: 500 22px/1.2 'Poppins', sans-serif;
   letter-spacing: -.6px;
 }
+
+
+/* Restore the original third book cover treatment after removing the reminder card. */
+.home-hero .book-front {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  text-align: center;
+}
+.home-hero .book-front > span {
+  color: #F4F1FF;
+  font: 600 12px/1.9 'Poppins', sans-serif;
+  letter-spacing: 2.3px;
+}
+.home-hero .sun-disc,
+.home-hero .book-front-kicker,
+.home-hero .book-front b {
+  display: none !important;
+}
