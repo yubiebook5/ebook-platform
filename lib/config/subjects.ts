@@ -38,7 +38,7 @@ export const CSE_ADVANCED_SUBJECTS = [
   "Software Engineering and Project Management", "Computer Networks", "Theory of Computation",
   "Web Technology Lab", "Research Methodology and IPR", "Unix", "Distributed Systems",
   "Cloud Computing", "Blockchain", "Compiler Design", "DevOps", "Mobile App Development",
-  "Project Phase I", "Internet of Things (IoT)", "Parallel Computing",
+  "Project Phase I", "Internet of Things (IoT)", "Parallel Computing", "UI/UX",
   "Cryptography and Network Security", "Major Project Phase II", "Data Security and Privacy",
   "Data Engineering and MLOps", "Technical Seminar", "Research and Industry Internship",
   "Major Project Work and Viva-Voce",
