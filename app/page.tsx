@@ -1,4 +1,8 @@
 "use client";
+
+// HOMEPAGE
+// Edit the visible headline, intro and main links in the sections below.
+// The sign-in listener only hides the Join buttons for students who are logged in.
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
