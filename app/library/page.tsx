@@ -31,17 +31,57 @@ function scoreSearch(item: Material, query: string): number {
 
 const formatFileSize = (bytes: number) => bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 
-// Give every subject its own repeatable colour and symbol, so cards are easy to scan.
+// Match the icon to what the subject is actually about.
 function subjectVisual(subject: string) {
-  const symbols = ["∑", "◉", "⌘", "⚡", "⚙", "✳", "◇", "λ", "▦", "△", "◎", "✦", "⬡", "∿", "⊕", "↗"];
+  const name = subject.toLowerCase();
+
+  // More specific topics come first so, for example, Computer Vision gets an eye
+  // instead of the general computer-science symbol.
+  const subjectSymbols: [string[], string][] = [
+    [["math", "mathemat"], "∑"],
+    [["physics"], "⚛"],
+    [["chemistry"], "⚗"],
+    [["programming", "python", "java", "c++", "unix", "compiler"], "</>"],
+    [["web", "mern"], "🌐"],
+    [["artificial intelligence", "introduction to ai", "generative ai", "machine learning", "deep learning", "reinforcement learning", "human-centred ai", "explainable ai"], "🧠"],
+    [["computer vision"], "👁"],
+    [["data structure"], "🗂"],
+    [["database", "mongodb"], "🗄"],
+    [["data analytics", "data analysis", "analytics", "data visualization", "business intelligence", "business analytics", "exploratory data"], "📊"],
+    [["network", "distributed systems"], "🌐"],
+    [["cloud"], "☁"],
+    [["security", "cryptography", "privacy"], "🔒"],
+    [["blockchain"], "⛓"],
+    [["electrical", "electronics", "microcontroller"], "⚡"],
+    [["mechanical"], "⚙"],
+    [["engineering drawing", "caed"], "📐"],
+    [["operating systems", "computer organization", "digital design"], "💻"],
+    [["internet of things", "iot"], "📡"],
+    [["language", "english", "kannada", "communication"], "文"],
+    [["constitution", "human values", "social connect", "career readiness", "crc"], "⚖"],
+    [["innovation", "design thinking"], "💡"],
+    [["research", "seminar", "internship", "project", "viva"], "📘"],
+    [["information retrieval", "natural language", "nlp"], "💬"],
+    [["time series", "statistical", "predictive"], "📈"],
+    [["ui/ux", "user experience"], "✏"],
+    [["biology"], "🧬"],
+    [["devops"], "🛠"],
+    [["pytorch"], "🔥"],
+    [["parallel computing"], "🔀"],
+  ];
+
+  const match = subjectSymbols.find(([keywords]) => keywords.some((keyword) => name.includes(keyword)));
+  const symbol = match?.[1] ?? "📚";
+
+  // Keep the colour tied to the subject name, while the symbol stays meaningful.
   let hash = 0;
   for (let index = 0; index < subject.length; index += 1) {
     hash = (hash * 31 + subject.charCodeAt(index)) >>> 0;
   }
-  // Hashing the full subject name keeps its colour stable between visits.
   const hue = hash % 360;
+
   return {
-    symbol: subject.toLowerCase().includes("programming") || subject.toLowerCase().includes("python") || subject.toLowerCase().includes("java") ? "</>" : symbols[(hash >>> 8) % symbols.length],
+    symbol,
     style: {
       color: `hsl(${hue} 72% 62%)`,
       backgroundColor: `hsl(${hue} 72% 62% / 14%)`,
