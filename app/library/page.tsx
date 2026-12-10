@@ -119,6 +119,7 @@ const prettyCategory = (category: string) => category
   .replace("ComputerAidedEngineeringDrawing(Caed)", "Computer Aided Engineering Drawing (CAED)")
   .replace("CRC(CareerReadinessClass)", "CRC · Career Readiness Class")
   .replace("ProgrammingInC(PSC)", "Programming in C (PSC)")
+  .replace(/^Mathematics$|^MATHS$/, "Maths")
   .replace(/\s+/g, " ")
   .trim();
 
@@ -170,7 +171,7 @@ export default function Home() {
   const [uploadOpen, setUploadOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [category, setCategory] = useState<Category>("MATHS");
+  const [category, setCategory] = useState<Category>("Maths");
   const [materialType, setMaterialType] = useState<"Notes" | "Question papers" | "Learning resources">("Notes");
   const [sourceType, setSourceType] = useState<"file" | "link">("file");
   const [sourceUrl, setSourceUrl] = useState("");
@@ -273,7 +274,7 @@ export default function Home() {
   const visibleMaterials = useMemo(() => {
     const query = search.trim();
     return materials
-      .filter(item => (activeCategory === "All" || item.category === activeCategory || (activeCategory === "MATHS" && item.category === "Mathematics")) && (activeMaterialType === "All" || (activeMaterialType === "Notes" ? (!item.material_type || item.material_type === "PDF" || item.material_type === "Notes") : item.material_type === activeMaterialType)))
+      .filter(item => (activeCategory === "All" || item.category === activeCategory || (activeCategory === "Maths" && ["Mathematics", "MATHS"].includes(item.category))) && (activeMaterialType === "All" || (activeMaterialType === "Notes" ? (!item.material_type || item.material_type === "PDF" || item.material_type === "Notes") : item.material_type === activeMaterialType)))
       .map(item => ({ item, score: query ? scoreSearch(item, query) : 1 }))
       .filter(result => result.score > 0)
       .sort((a, b) => {
