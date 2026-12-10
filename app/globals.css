@@ -1794,3 +1794,70 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     z-index: 21;
   }
 }
+
+
+/* Accessible, compact Digital Shelf upvote control (both themes). */
+.resource-card-actions .resource-upvote {
+  min-height: 40px;
+  padding: 8px 12px;
+  gap: 7px;
+  border: 1px solid #c9c0f5;
+  border-radius: 999px;
+  background: #f3f0ff;
+  color: #51418f;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 2px 7px rgba(47, 35, 94, .07);
+}
+.resource-upvote .resource-upvote-arrow {
+  color: currentColor;
+  font-size: 10px;
+  line-height: 1;
+}
+.resource-upvote .resource-upvote-count {
+  min-width: 18px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.resource-upvote.is-upvoted,
+.resource-upvote.is-upvoted:hover:not(:disabled) {
+  color: #fff !important;
+  background: #51418f !important;
+  border-color: #51418f !important;
+}
+.resource-upvote:focus-visible {
+  outline: 3px solid rgba(109, 89, 190, .35);
+  outline-offset: 3px;
+}
+:root[data-theme="dark"] .resource-card-actions .resource-upvote {
+  color: #e9e3ff;
+  background: #292344;
+  border-color: #62558f;
+  box-shadow: none;
+}
+:root[data-theme="dark"] .resource-upvote.is-upvoted,
+:root[data-theme="dark"] .resource-upvote.is-upvoted:hover:not(:disabled) {
+  color: #fff !important;
+  background: #6552ad !important;
+  border-color: #8c7bd2 !important;
+}
+@media (max-width: 650px) {
+  .resource-card-actions .resource-upvote {
+    min-height: 44px;
+    min-width: 108px;
+    padding: 10px 13px;
+    gap: 7px;
+    border-radius: 12px;
+    font-size: 11px;
+    touch-action: manipulation;
+  }
+  .resource-upvote .resource-upvote-count { min-width: 20px; }
+}
+@media (max-width: 380px) {
+  .resource-card-actions .resource-upvote {
+    width: 100%;
+    justify-content: center;
+  }
+}
