@@ -1784,3 +1784,13 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     transition: none;
   }
 }
+
+
+/* Keep the floating theme switch clear of the fixed mobile page navigation. */
+@media (max-width: 650px) {
+  .global-theme-toggle {
+    right: 14px;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    z-index: 21;
+  }
+}
