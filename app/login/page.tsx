@@ -41,6 +41,28 @@ export default function LoginPage() {
     }
   }
 
+  async function sendPasswordReset() {
+    if (!supabase) {
+      setNotice("Password recovery is unavailable because Supabase is not configured.");
+      return;
+    }
+    if (!email.trim()) {
+      setNotice("Enter your email address first, then choose Forgot password.");
+      return;
+    }
+
+    setBusy(true);
+    setNotice("");
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: `${window.location.origin}/update-password`,
+    });
+
+    setNotice(error
+      ? error.message
+      : "If an account exists for that email, a password reset link has been sent. Check your inbox.");
+    setBusy(false);
+  }
+
   async function submitEmailAuth(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase) {
@@ -165,12 +187,17 @@ export default function LoginPage() {
               Password
               <input type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={mode === "signup" ? "Create a password (min. 6 characters)" : "Enter your password"} minLength={6} required />
             </label>
+            {mode === "signin" && (
+              <button type="button" className="forgot-password-link" onClick={sendPasswordReset} disabled={busy || !supabase}>
+                Forgot password?
+              </button>
+            )}
             <button type="submit" className="button button-full button-secondary" disabled={busy || !supabase}>
               {busy ? "Please wait..." : mode === "signup" ? "Create external account" : "Sign in with email"}
             </button>
           </form>
 
-          {notice && <p className="login-notice" role="alert">{notice}</p>}
+          {notice && <p className="login-notice" role="status">{notice}</p>}
           <p className="google-login-note">By continuing, you agree to use the platform respectfully and share only learning resources you have permission to upload.</p>
         </section>
       </div>
