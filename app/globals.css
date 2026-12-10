@@ -1912,3 +1912,23 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     margin-left: auto;
   }
 }
+
+
+/* Tighten the vote pill so it hugs the arrow and count instead of looking wide. */
+.resource-card-actions .resource-upvote {
+  width: fit-content;
+  min-width: 0;
+  max-width: max-content;
+  padding: 6px 7px;
+  gap: 4px;
+}
+@media (max-width: 650px) {
+  .resource-card-actions .resource-upvote {
+    width: fit-content;
+    min-width: 0;
+    max-width: max-content;
+    min-height: 44px;
+    padding: 8px 8px;
+    gap: 4px;
+  }
+}
