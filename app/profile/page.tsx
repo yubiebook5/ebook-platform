@@ -198,11 +198,10 @@ export default function ProfilePage() {
         <section className="profile-uploads" aria-labelledby="my-uploads-heading">
           <div className="profile-uploads-heading">
             <div>
-              <div className="eyebrow"><span className="eyebrow-line" /> YOUR CONTRIBUTIONS</div>
-              <h2 id="my-uploads-heading">My <em>uploads</em></h2>
-              <p>Manage the study materials you have shared with the community.</p>
+              <h2 id="my-uploads-heading">My uploads</h2>
+              <p>Study materials you’ve shared with other students.</p>
             </div>
-            <span className="profile-upload-count">{uploads.length} {uploads.length === 1 ? "document" : "documents"}</span>
+            <span className="profile-upload-count">{uploads.length} {uploads.length === 1 ? "item" : "items"}</span>
           </div>
           {uploadError && <p className="profile-error" role="alert">{uploadError}</p>}
           {uploadNotice && <p className="profile-success" role="status">{uploadNotice}</p>}
@@ -210,10 +209,13 @@ export default function ProfilePage() {
             <div className="profile-upload-list">
               {uploads.map((item) => (
                 <article className="profile-upload-item" key={item.id}>
-                  <div className="profile-upload-icon" aria-hidden="true">{item.source_type === "file" ? "↧" : "↗"}</div>
+                  <div className="profile-upload-icon" aria-hidden="true">{item.source_type === "file" ? "▤" : "↗"}</div>
                   <div className="profile-upload-details">
                     <strong>{item.title}</strong>
-                    <span>{item.file_name || (item.source_type === "link" ? "Shared link" : "Uploaded file")} · {new Date(item.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
+                    <div className="profile-upload-meta">
+                      <span className="profile-upload-kind">{item.source_type === "link" ? "LINK" : (item.file_name?.split(".").pop()?.toUpperCase() || "FILE")}</span>
+                      <span>{new Date(item.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
+                    </div>
                   </div>
                   <button className="profile-delete-button" type="button" onClick={() => void deleteUpload(item)} disabled={deletingId === item.id} aria-label={`Delete ${item.title}`}>
                     {deletingId === item.id ? "Deleting…" : "Delete"}
@@ -224,8 +226,8 @@ export default function ProfilePage() {
           ) : (
             <div className="profile-uploads-empty">
               <span aria-hidden="true">▤</span>
-              <strong>You haven’t shared anything yet</strong>
-              <p>When you upload study material, it will appear here so you can manage it.</p>
+              <strong>No uploads yet</strong>
+              <p>Files and links you share will appear here.</p>
               <Link className="button button-primary" href="/library">Share a resource</Link>
             </div>
           )}
