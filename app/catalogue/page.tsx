@@ -1,5 +1,9 @@
 "use client";
 
+// PHYSICAL BOOK CATALOGUE
+// This page handles book search, live availability, reservations and book requests.
+// The actual book records are stored in Supabase, not in this file.
+
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
