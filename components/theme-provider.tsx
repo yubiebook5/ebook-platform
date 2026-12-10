@@ -1,5 +1,7 @@
 "use client";
 
+// Light/dark theme switch. The selected theme is saved in this browser.
+
 import { useEffect, useState, type ReactNode } from "react";
 
 type Theme = "light" | "dark";
