@@ -1451,3 +1451,16 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
 /* Keep the expanded VTU CSE subject list touch-scrollable. */
 .library-toolbar .category-scroll { gap: 9px; scrollbar-width: thin; }
 .library-toolbar .category-scroll .category { flex: 0 0 auto; }
+
+
+/* Search should use the library purple focus treatment, never the old green tint. */
+.results-search:focus-within {
+  border-color: var(--accent, #927CFF);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #927CFF) 20%, transparent);
+  color: var(--accent, #927CFF);
+}
+.results-search input:focus,
+.results-search input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
