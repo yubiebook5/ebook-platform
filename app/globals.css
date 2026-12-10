@@ -2026,3 +2026,41 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     line-height: 1.4;
   }
 }
+
+
+/* Mobile upload picker: hide the browser's awkward "No file chosen" text.
+   The helper line below the control already shows the selected filename. */
+@media (max-width: 650px) {
+  .file-picker {
+    gap: 10px;
+    padding: 15px;
+  }
+  .file-picker input[type="file"] {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    overflow: hidden;
+    font-size: 0;
+    line-height: 0;
+  }
+  .file-picker input[type="file"]::file-selector-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    width: 100%;
+    margin: 0;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font: 600 12px 'Poppins', sans-serif;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+  .file-picker small {
+    min-width: 0;
+    margin-top: 1px;
+    font-size: 10px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+}
