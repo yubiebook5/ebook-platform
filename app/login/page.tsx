@@ -1,5 +1,8 @@
 "use client";
 
+// LOGIN AND SIGN-UP
+// The forms on this page use Supabase Auth to create and sign in student accounts.
+
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
