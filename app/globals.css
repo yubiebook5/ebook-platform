@@ -2064,3 +2064,19 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Password recovery link on the email sign-in form. */
+.forgot-password-link {
+  justify-self: end;
+  border: 0;
+  padding: 0;
+  margin-top: -5px;
+  background: transparent;
+  color: var(--accent, #927CFF);
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.forgot-password-link:hover { text-decoration: underline; }
+.forgot-password-link:disabled { opacity: .55; cursor: wait; }
