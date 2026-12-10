@@ -1522,3 +1522,170 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     height: 44px;
   }
 }
+
+
+/* Phone layout: give controls room and keep content visually centred. */
+@media (max-width: 650px) {
+  .topbar {
+    min-height: 68px;
+    height: auto;
+    padding: 11px 5%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
+  }
+  .topbar nav { display: none; }
+  .topbar > .brand { font-size: 18px; }
+  .topbar > .top-actions {
+    min-width: 0;
+    margin: 0;
+    gap: 7px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .topbar > .top-actions .button {
+    min-height: 40px;
+    padding: 9px 11px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .button {
+    min-height: 44px;
+    padding: 11px 15px;
+    font-size: 12px;
+    touch-action: manipulation;
+  }
+  .button-large {
+    min-height: 48px;
+    padding: 13px 17px;
+  }
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero-actions .button { width: 100%; justify-content: center; text-align: center; }
+  .hero-note { text-align: center; padding-top: 3px; }
+
+  .library-section,
+  .catalogue-content {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+  .library-section > .section-heading,
+  .catalogue-heading {
+    width: 100%;
+  }
+  .library-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 13px;
+  }
+  .library-toolbar .category-scroll {
+    width: 100%;
+    max-width: 100%;
+    padding: 2px 1px 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .resource-subtopics {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 2px 1px 9px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .resource-subtopics::-webkit-scrollbar { display: none; }
+
+  .results-line {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-items: stretch;
+  }
+  .results-count,
+  .results-search,
+  .sort-control { width: 100%; justify-self: stretch; }
+  .sort-control {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+  .sort-control select { width: 100%; min-width: 0; }
+
+  .resource-grid {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 14px;
+  }
+  .resource-card {
+    width: 100%;
+    max-width: 520px;
+    min-width: 0;
+    padding: 21px;
+    text-align: left;
+  }
+  .resource-card h3,
+  .resource-card p,
+  .resource-top,
+  .resource-meta { overflow-wrap: anywhere; }
+  .resource-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+  }
+  .resource-card-actions .resource-open,
+  .resource-card-actions .resource-upvote {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .resource-card-actions .resource-upvote {
+    padding: 9px 12px;
+    border-radius: 9px;
+  }
+
+  .catalogue-filters { gap: 11px; }
+  .catalogue-filters .search-box,
+  .catalogue-filters select { width: 100%; min-width: 0; min-height: 44px; }
+  .physical-book-grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .physical-book-card {
+    width: 100%;
+    max-width: 520px;
+    min-width: 0;
+  }
+  .physical-book-card .button-full { width: 100%; }
+  .activity-row { flex-wrap: wrap; }
+  .activity-row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .empty-state { width: 100%; padding: 48px 18px; }
+
+  .modal-backdrop { padding: 12px; align-items: center; }
+  .modal,
+  .upload-modal { width: 100%; max-width: 520px; padding: 28px 19px; }
+  .modal form { gap: 13px; }
+  .modal .button-full { min-height: 46px; }
+  .file-picker input[type="file"]::file-selector-button {
+    display: block;
+    margin: 0 0 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar { padding-left: 4%; padding-right: 4%; }
+  .topbar > .top-actions { gap: 5px; }
+  .topbar > .top-actions .button { padding: 8px 9px; font-size: 9px; }
+  .brand { gap: 7px; font-size: 17px; }
+  .brand-mark { width: 31px; height: 31px; }
+  .resource-card { padding: 17px; }
+  .resource-card-actions { justify-content: flex-start; }
+}
