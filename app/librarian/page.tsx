@@ -1,5 +1,8 @@
 "use client";
 
+// LIBRARIAN TOOLS
+// Staff-only actions for managing the physical library and incoming requests.
+
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
