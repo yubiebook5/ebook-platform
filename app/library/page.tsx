@@ -18,13 +18,38 @@ function editDistance(a: string, b: string): number {
   for(let i=1;i<=a.length;i++){let diagonal=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const above=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,diagonal+(a[i-1]===b[j-1]?0:1));diagonal=above;}}
   return row[b.length];
 }
+// Common subject aliases: students may search "Maths" even when a resource
+// was filed under a category whose official name says "Mathematics".
+const SUBJECT_SEARCH_ALIASES: Record<string, string[]> = {
+  maths: ["maths", "mathematics"],
+  mathematics: ["maths", "mathematics"],
+  caed: ["caed", "computeraidedengineeringdrawing", "engineeringdrawing"],
+  crc: ["crc", "careerreadinessclass", "careerreadiness"],
+  programming: ["programming", "programminginc", "cprogramming"],
+  c: ["programminginc", "cprogramming"],
+  ai: ["ai", "artificialintelligence"],
+  ml: ["ml", "machinelearning"],
+  dbms: ["dbms", "databasemanagementsystems"],
+  nlp: ["nlp", "naturallanguageprocessing"],
+  iot: ["iot", "internetofthings"],
+};
+
 function scoreSearch(item: Material, query: string): number {
   const title=normalizeSearch(item.title), desc=normalizeSearch(item.description??""), cat=normalizeSearch(item.category), file=normalizeSearch(item.file_name??"");
   const fields=[title,desc,cat,file], q=normalizeSearch(query);
-  if(!q)return 1;if(title===q)return 100;if(title.startsWith(q))return 90;if(title.includes(q))return 80;if(fields.some(x=>x.includes(q)))return 65;
+  if(!q)return 1;
+  const categoryAliases=SUBJECT_SEARCH_ALIASES[q] ?? [q];
+  if(categoryAliases.some(alias=>cat.includes(alias)))return 95;
+  if(title===q)return 100;if(title.startsWith(q))return 90;if(title.includes(q))return 80;if(fields.some(x=>x.includes(q)))return 65;
   const tokens=query.toLowerCase().match(/[a-z0-9]+/g)??[];
   const titleTokens=(item.title+" "+(item.file_name??"")).toLowerCase().match(/[a-z0-9]+/g)??[];
-  const all=tokens.every(token=>{const t=normalizeSearch(token);return fields.some(x=>x.includes(t))||titleTokens.some(word=>{const w=normalizeSearch(word);return w.startsWith(t)||(t.length>=4&&editDistance(w,t)<=(t.length>=7?2:1));});});
+  const all=tokens.every(token=>{
+    const t=normalizeSearch(token), aliases=SUBJECT_SEARCH_ALIASES[normalizeSearch(token)] ?? [t];
+    return fields.some(x=>x.includes(t)) || aliases.some(alias=>cat.includes(alias)) || titleTokens.some(word=>{
+      const w=normalizeSearch(word);
+      return w.startsWith(t)||(t.length>=4&&editDistance(w,t)<=(t.length>=7?2:1));
+    });
+  });
   if(all)return 55;
   return tokens.reduce((sum,token)=>{const t=normalizeSearch(token);const best=titleTokens.reduce((s,word)=>{const w=normalizeSearch(word);if(w===t)return Math.max(s,12);if(w.startsWith(t)||t.startsWith(w))return Math.max(s,8);if(t.length>=4&&editDistance(w,t)<=(t.length>=7?2:1))return Math.max(s,5);return s;},0);return sum+best;},0);
 }
