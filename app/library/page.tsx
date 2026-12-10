@@ -170,7 +170,7 @@ export default function Home() {
   const [uploadOpen, setUploadOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [category, setCategory] = useState<Category>("Maths");
+  const [category, setCategory] = useState<Category>("Mathematics");
   const [materialType, setMaterialType] = useState<"PDF" | "Notes">("Notes");
   const [sourceType, setSourceType] = useState<"file" | "link">("file");
   const [sourceUrl, setSourceUrl] = useState("");
