@@ -1963,3 +1963,36 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   .profile-upload-details span { white-space: normal; }
   .profile-delete-button { min-height: 34px; padding: 0 10px; }
 }
+
+/* Cleaner, compact My Uploads panel. */
+.profile-uploads { margin-top: 34px; }
+.profile-uploads-heading { align-items: center; margin-bottom: 14px; }
+.profile-uploads-heading h2 { margin: 0 0 5px; font-size: 23px; line-height: 1.25; letter-spacing: -.65px; }
+.profile-uploads-heading h2 em { color: inherit; }
+.profile-uploads-heading p { font-size: 11px; }
+.profile-upload-count { padding: 6px 10px; border-color: var(--border); background: var(--surface); font-size: 10px; font-weight: 600; }
+.profile-upload-list { gap: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); }
+.profile-upload-item { gap: 12px; padding: 13px 15px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; }
+.profile-upload-item:last-child { border-bottom: 0; }
+.profile-upload-icon { flex-basis: 34px; width: 34px; height: 34px; border-radius: 9px; background: color-mix(in srgb, var(--accent) 9%, transparent); font-size: 15px; }
+.profile-upload-details { gap: 5px; }
+.profile-upload-details strong { font-size: 11px; font-weight: 600; }
+.profile-upload-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; color: var(--text-secondary); font-size: 9px; }
+.profile-upload-meta > span:last-child { line-height: 1.4; }
+.profile-upload-kind { padding: 2px 5px; border: 1px solid var(--border); border-radius: 4px; color: var(--text-secondary); font-size: 8px; font-weight: 700; letter-spacing: .35px; }
+.profile-delete-button { min-height: 30px; padding: 0 10px; border-color: transparent; border-radius: 7px; font-size: 10px; }
+.profile-uploads-empty { padding: 25px 16px; border-radius: 13px; background: var(--surface); }
+.profile-uploads-empty > span { font-size: 21px; }
+.profile-uploads-empty strong { font-size: 12px; }
+.profile-uploads-empty p { font-size: 10px; }
+@media (max-width: 520px) {
+  .profile-uploads { margin-top: 28px; }
+  .profile-uploads-heading { gap: 10px; }
+  .profile-uploads-heading h2 { font-size: 21px; }
+  .profile-uploads-heading p { max-width: 230px; }
+  .profile-upload-item { gap: 9px; padding: 12px 10px; }
+  .profile-upload-icon { flex-basis: 31px; width: 31px; height: 31px; }
+  .profile-upload-details strong { white-space: normal; line-height: 1.45; }
+  .profile-upload-meta { gap: 6px; }
+  .profile-delete-button { min-height: 30px; padding: 0 8px; }
+}
