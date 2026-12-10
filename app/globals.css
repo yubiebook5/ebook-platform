@@ -1465,36 +1465,3 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   box-shadow: none;
 }
 
-
-/* One compact subject picker replaces the very long row of category pills. */
-.subject-filter {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: min(100%, 520px);
-  color: var(--text-secondary, #737d75);
-  font-size: 11px;
-}
-.subject-filter select {
-  min-width: 0;
-  flex: 1;
-  border: 1px solid var(--border, #e6e5dc);
-  border-radius: 8px;
-  padding: 11px 38px 11px 13px;
-  color: var(--text-primary, #202d29);
-  background: var(--surface, #fffefa);
-  font: inherit;
-  cursor: pointer;
-}
-.subject-filter select:focus-visible {
-  outline: 2px solid var(--accent, #927CFF);
-  outline-offset: 2px;
-}
-:root[data-theme="dark"] .subject-filter select {
-  background: var(--surface, #1B2540);
-  color: var(--text-primary, #F4F1FF);
-  border-color: var(--border, #2A3652);
-}
-@media (max-width: 650px) {
-  .subject-filter { width: 100%; align-items: stretch; flex-direction: column; gap: 7px; }
-}
