@@ -3,7 +3,7 @@
 // STUDENT PROFILE
 // Account details and the editable display name are loaded from Supabase.
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -23,7 +23,7 @@ export default function ProfilePage() {
   const [uploadNotice, setUploadNotice] = useState("");
   const [uploadError, setUploadError] = useState("");
 
-  async function loadUploads(userId: string) {
+  const loadUploads = useCallback(async (userId: string) => {
     if (!supabase) return;
     setUploadsLoading(true);
     const { data, error: uploadsError } = await supabase
@@ -38,10 +38,10 @@ export default function ProfilePage() {
       setUploadError("");
     }
     setUploadsLoading(false);
-  }
+  }, []);
 
   async function deleteUpload(item: (typeof uploads)[number]) {
-    if (!supabase || !email) return;
+    if (!supabase) return;
     const confirmed = window.confirm(`Delete "${item.title}"? This will remove it from the Digital Shelf and cannot be undone.`);
     if (!confirmed) return;
 
@@ -49,6 +49,7 @@ export default function ProfilePage() {
     setUploadError("");
     setUploadNotice("");
     try {
+      let cleanupNotice = "";
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) {
         router.replace("/login?next=/profile");
@@ -69,16 +70,16 @@ export default function ProfilePage() {
       // Links have no Storage object to remove.
       if (item.source_type === "file" && item.storage_path) {
         if (!item.storage_path.startsWith(user.id + "/")) {
-          setUploadNotice("The document was removed from the Digital Shelf, but its stored file could not be safely matched for cleanup.");
+          cleanupNotice = "The document was removed from the Digital Shelf, but its stored file could not be safely matched for cleanup.";
         } else {
           const { error: storageError } = await supabase.storage.from("study-materials").remove([item.storage_path]);
           if (storageError) {
-            setUploadNotice("The document was removed from the Digital Shelf, but its stored file could not be deleted. Please contact the librarian.");
+            cleanupNotice = "The document was removed from the Digital Shelf, but its stored file could not be deleted. Please contact the librarian.";
           }
         }
       }
       setUploads((current) => current.filter((upload) => upload.id !== item.id));
-      if (!uploadNotice) setUploadNotice("Your upload has been deleted.");
+      setUploadNotice(cleanupNotice || "Your upload has been deleted.");
     } catch (deleteFailure) {
       setUploadError(deleteFailure instanceof Error ? deleteFailure.message : "Could not delete this upload. Please try again.");
     } finally {
@@ -117,7 +118,7 @@ export default function ProfilePage() {
     }
     void loadProfile();
     return () => { active = false; };
-  }, [router]);
+  }, [router, loadUploads]);
 
   async function signOut() {
     if (!supabase) return;
