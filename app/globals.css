@@ -1996,3 +1996,33 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   .profile-upload-meta { gap: 6px; }
   .profile-delete-button { min-height: 30px; padding: 0 8px; }
 }
+
+
+/* Align all three homepage statistic icons on one consistent top line. */
+@media (max-width: 650px) {
+  .home-stats {
+    align-items: start;
+  }
+  .home-stats > div:not(.stats-note) {
+    display: grid;
+    grid-template-rows: 32px auto auto;
+    align-content: start;
+    align-items: start;
+    justify-items: start;
+    gap: 3px;
+    min-width: 0;
+  }
+  .home-stats .home-stat-icon {
+    width: 32px;
+    height: 32px;
+    margin: 0 0 3px;
+    align-self: start;
+  }
+  .home-stats strong {
+    line-height: 1.15;
+    min-height: 1.15em;
+  }
+  .home-stats > div:not(.stats-note) > span {
+    line-height: 1.4;
+  }
+}
