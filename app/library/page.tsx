@@ -7,7 +7,7 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { CATEGORIES, Category, Material, supabase } from "@/lib/supabase";
+import { Category, Material, supabase } from "@/lib/supabase";
 import { SUBJECT_GROUPS } from "@/lib/config/subjects";
 
 type User = { id: string; email?: string };
