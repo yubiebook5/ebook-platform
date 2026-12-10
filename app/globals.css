@@ -1878,3 +1878,37 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     touch-action: manipulation;
   }
 }
+
+
+/* Keep each resource card's primary action and vote control on one shared row. */
+.resource-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 12px;
+  width: 100%;
+}
+.resource-card-actions .resource-open {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-right: auto;
+}
+.resource-card-actions .resource-upvote {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+@media (max-width: 650px) {
+  .resource-card-actions {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .resource-card-actions .resource-open {
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .resource-card-actions .resource-upvote {
+    margin-left: auto;
+  }
+}
