@@ -7,7 +7,7 @@
 
 // Shared foundations used by both CSE and AI&ML students.
 export const FOUNDATION_SUBJECTS = [
-  "MATHS",
+  "Maths",
   "Applied Physics",
   "Programming in C",
   "Python Programming",
