@@ -1,3 +1,4 @@
+// Shared setup for every page: browser metadata, global styles and the theme switch.
 import type { Metadata } from "next";
 import "./globals.css";
 import ThemeProvider from "@/components/theme-provider";
