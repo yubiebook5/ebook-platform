@@ -1,5 +1,10 @@
 "use client";
 
+// DIGITAL SHELF
+// Search, category filters, sorting, uploads and upvotes live on this page.
+// The subject names are kept in lib/config/subjects.ts so you don't need to
+// dig through this file just to add another upload category.
+
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { CATEGORIES, Category, Material, supabase } from "@/lib/supabase";
