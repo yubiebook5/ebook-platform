@@ -1,5 +1,8 @@
 "use client";
 
+// STUDENT PROFILE
+// Account details and the editable display name are loaded from Supabase.
+
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
