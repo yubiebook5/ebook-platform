@@ -2,11 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
 export default function UpdatePasswordPage() {
-  const router = useRouter();
   const [ready, setReady] = useState(false);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -67,7 +65,9 @@ export default function UpdatePasswordPage() {
     }
 
     await supabase.auth.signOut();
-    router.replace("/login?password-updated=1");
+    setReady(false);
+    setNotice("Your password has been updated successfully. You can now sign in with your new password.");
+    setBusy(false);
   }
 
   return (
