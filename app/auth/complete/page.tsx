@@ -1,5 +1,7 @@
 "use client";
 
+// Supabase sends students back here after Google sign-in. Keep this route in place.
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
