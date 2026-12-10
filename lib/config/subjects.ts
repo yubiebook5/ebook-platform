@@ -1,24 +1,19 @@
 /**
  * EBook subject list
- * This is the one place to edit subjects shown in the Digital Shelf upload form.
- * Keep names stable after students start uploading files: Supabase saves this text.
+ * Keep this list short for now: only the main CSE and AI&ML subjects.
+ * We can arrange these properly by semester and branch when the final list is ready.
+ * Keep saved category names stable once students have uploaded materials.
  */
 
-// Keep the main subjects students are most likely to share.
-// Add the smaller subjects and lab papers later when the final list is ready.
+// Shared foundations used by both CSE and AI&ML students.
 export const FOUNDATION_SUBJECTS = [
   "Mathematics",
   "Applied Physics",
-  "Applied Chemistry",
   "Programming in C",
   "Python Programming",
-  "Computer-Aided Engineering Drawing (CAED)",
-  "Basic Electrical and Electronics",
-  "Communicative English",
-  "Indian Constitution and Human Values",
 ] as const;
 
-// Main CSE subjects.
+// The main Computer Science and Engineering (CSE) subjects.
 export const SECOND_YEAR_SUBJECTS = [
   "Data Structures",
   "Design and Analysis of Algorithms",
@@ -33,7 +28,7 @@ export const SECOND_YEAR_SUBJECTS = [
   "Web Technology",
 ] as const;
 
-// Main AI&ML subjects, along with the major shared advanced topics.
+// The major Artificial Intelligence and Machine Learning (AI&ML) subjects.
 export const SPECIALISATION_SUBJECTS = [
   "Artificial Intelligence",
   "Machine Learning",
@@ -44,21 +39,9 @@ export const SPECIALISATION_SUBJECTS = [
   "Big Data Analytics",
   "Generative AI",
   "Reinforcement Learning",
-  "Cloud Computing",
-  "Cybersecurity",
-  "Internet of Things (IoT)",
 ] as const;
 
-// Keep the older category names available for existing uploads.
-// Misc stays at the end for anything that does not fit the list above.
 export const CATEGORIES = [
-  "Maths",
-  "Physics",
-  "ComputerAidedEngineeringDrawing(Caed)",
-  "CRC(CareerReadinessClass)",
-  "MechanicalEngineering",
-  "ElectricalEngineering",
-  "ProgrammingInC(PSC)",
   ...FOUNDATION_SUBJECTS,
   ...SECOND_YEAR_SUBJECTS,
   ...SPECIALISATION_SUBJECTS,
