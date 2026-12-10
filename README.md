@@ -1,48 +1,66 @@
 # EBook — Student Knowledge Exchange
 
-A student-powered library for notes, books, and engineering study material. Public visitors can browse and open published resources; signing in is required to upload files or links.
+A student-powered library for notes, books and engineering study material. Visitors can browse published resources. Students sign in to upload or vote on material.
 
-## Stack
+## Tech used
 
-- Next.js App Router + TypeScript
-- Supabase Auth, Postgres, Row Level Security, and Storage
-- Vercel deployment
+- Next.js + TypeScript — website pages and behaviour.
+- Supabase — sign-in, database and uploaded files.
+- Vercel — hosts the live website and builds it after GitHub changes.
 
-## Local setup
+## Run it on your computer
 
 1. Install Node.js 20.9 or newer.
-2. Install dependencies: `npm install`
-3. Copy `.env.example` to `.env.local`.
-4. Set the Supabase project URL and publishable key in `.env.local`.
-5. Start the app: `npm run dev`
+2. Open this repository in VS Code.
+3. Open **Terminal → New Terminal**.
+4. Run `npm install` to install the packages.
+5. Copy `.env.example` and rename the copy to `.env.local`.
+6. Add the Supabase URL and publishable/anon key to `.env.local`.
+7. Run `npm run dev` and open http://localhost:3000.
 
-## Environment variables
+Never upload `.env.local` to GitHub. Never put a Supabase service-role or secret key in a `NEXT_PUBLIC_` variable.
 
-- `NEXT_PUBLIC_SUPABASE_URL`: Supabase project API URL.
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Supabase publishable key (or legacy anon key).
+## Where to edit things
 
-Never put a Supabase service-role or secret key in a browser-exposed variable.
+| What you want to change | File to open |
+| --- | --- |
+| Homepage text, buttons and book artwork | `app/page.tsx` |
+| Digital Shelf, search, filters, sorting, uploads and upvotes | `app/library/page.tsx` |
+| Subject list shown in uploads | `lib/config/subjects.ts` |
+| Physical Book Catalogue and reservations | `app/catalogue/page.tsx` |
+| Login and sign-up | `app/login/page.tsx` |
+| Student profile | `app/profile/page.tsx` |
+| Librarian tools | `app/librarian/page.tsx` |
+| Colours, spacing, buttons and responsive layout | `app/globals.css` |
+| Supabase connection and shared data types | `lib/supabase.ts` |
+| Browser title and shared page setup | `app/layout.tsx` |
+| Light/dark theme switch | `components/theme-provider.tsx` |
 
-## Supabase configuration
+## Before you edit
 
-The connected Supabase project has the EBook schema and Storage bucket provisioned:
+- The `app` folder controls pages. A folder name becomes part of the website URL, so don't move page folders casually.
+- The `lib` folder holds shared code and settings. The subject list is now separate from the page code.
+- Search `app/globals.css` for a class name before adding a new CSS rule. Some older styles have later overrides, so check all matches first.
+- Subject names are saved in Supabase. Add a subject in `lib/config/subjects.ts` **and** update the `reading_materials_category_check` database constraint. See [the manual editing guide](docs/MANUAL_EDITING.md).
+- Don't rename a category after students have used it unless you also migrate existing resource rows in Supabase.
 
-- `profiles`: user display names
-- `reading_materials`: material metadata, category, source, uploader and publication state
-- `study-materials`: public bucket for supported study files
+## Useful commands
 
-The eight category identifiers are intentionally stable:
-`Maths`, `Physics`, `ComputerAidedEngineeringDrawing(Caed)`, `CRC(CareerReadinessClass)`, `MechanicalEngineering`, `ElectricalEngineering`, `ProgrammingInC(PSC)`, and `Misc`.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the local website |
+| `npm run lint` | Check code for common issues |
+| `npm run build` | Check the production build |
+| `npm run start` | Run the built website locally |
 
-Public reading is enabled by database/storage policy. Inserts and file uploads require an authenticated user and uploads are scoped to that user's UUID folder. Supported uploads: PDF, EPUB, TXT, DOC, DOCX; maximum 50 MB.
+Run `npm run lint` and `npm run build` before pushing a larger change.
 
-## Scripts
+## Supabase
 
-- `npm run dev` — local development
-- `npm run build` — production build
-- `npm run start` — serve production build
-- `npm run lint` — lint source
+Main tables: `profiles`, `reading_materials`, `library_books`, `book_reservations`, `library_loans`, `book_requests` and `reading_material_upvotes`. The `study-materials` Storage bucket holds uploaded study files. Public reading is enabled; uploading requires a signed-in user. Supported uploads are PDF, EPUB, TXT, DOC and DOCX, up to 50 MB per file.
 
 ## Deployment
 
-Connect this repository to Vercel and add the two environment variables above for Production, Preview, and Development. Vercel will build using the Next.js preset.
+GitHub's `main` branch is connected to Vercel. Pushing a commit starts a deployment, but it is only live after the production deployment reaches **Ready**.
+
+Live website: https://bmsebook.vercel.app
