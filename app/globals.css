@@ -2264,19 +2264,19 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
 }
 
 
-/* Fix the mobile homepage destination cards: use the full viewport width.
-   Centre the section itself in the viewport and let each card stretch across
-   the available inner width instead of inheriting a narrow content width. */
+/* Keep the destination cards full-width within the page layout.
+   Avoid the previous 100vw breakout: it created horizontal overflow on
+   narrow phones and shifted the alignment of neighbouring homepage sections. */
 @media (max-width: 760px) {
   .home-feature-section {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    width: 100vw;
-    max-width: none;
-    margin-left: calc(50% - 50vw);
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
     margin-right: 0;
-    padding-left: 6vw;
-    padding-right: 6vw;
+    padding-left: 6%;
+    padding-right: 6%;
     box-sizing: border-box;
     justify-items: stretch;
   }
@@ -2284,7 +2284,7 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   .home-feature-links > a {
     display: grid;
     width: 100%;
-    max-width: none;
+    max-width: 100%;
     min-width: 0;
     box-sizing: border-box;
   }
