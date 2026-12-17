@@ -2124,3 +2124,30 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Anchor the mobile book stack to the centre of the hero column.
+   Use positional centring rather than a calculated left margin so the
+   group remains centred even when the phone viewport/padding changes. */
+@media (max-width: 760px) {
+  .home-hero .hero-art {
+    position: relative;
+    left: 50%;
+    margin-left: 0;
+    margin-right: 0;
+    transform: translateX(-50%) scale(.88);
+    transform-origin: top center;
+  }
+}
+@media (max-width: 430px) {
+  .home-hero .hero-art {
+    width: 430px;
+    max-width: none;
+    left: 50%;
+    margin-left: 0;
+    margin-right: 0;
+    transform: translateX(-50%) scale(.72);
+    transform-origin: top center;
+    margin-bottom: -86px;
+  }
+}
