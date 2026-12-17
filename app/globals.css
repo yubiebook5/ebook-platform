@@ -2095,3 +2095,32 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     transform-origin: top center;
   }
 }
+
+
+/* Centre the three homepage highlights as a balanced group on phones.
+   Each stat now occupies an equal column and its icon/text share a centre
+   line, avoiding the left-heavy appearance and unused visual space. */
+@media (max-width: 650px) {
+  .home-stats {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: stretch;
+    align-items: start;
+    padding-left: 5%;
+    padding-right: 5%;
+    column-gap: 8px;
+  }
+  .home-stats > div:not(.stats-note) {
+    width: 100%;
+    justify-items: center;
+    align-items: center;
+    text-align: center;
+  }
+  .home-stats .home-stat-icon {
+    justify-self: center;
+  }
+  .home-stats > div:not(.stats-note) > span {
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}
