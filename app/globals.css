@@ -2195,3 +2195,70 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   outline: 3px solid #A99AFF;
   outline-offset: 5px;
 }
+
+
+/* Centre the homepage highlights and both destination cards consistently. */
+@media (max-width: 650px) {
+  .home-stats {
+    width: 100%;
+    box-sizing: border-box;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+  .home-stats > div:not(.stats-note) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    justify-items: center;
+    text-align: center;
+    width: 100%;
+    min-width: 0;
+  }
+  .home-stats .home-stat-icon {
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .home-stats > div:not(.stats-note) > strong,
+  .home-stats > div:not(.stats-note) > span {
+    width: 100%;
+    text-align: center;
+  }
+  .home-feature-links {
+    width: 100%;
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+  .home-feature-links > a {
+    width: 100%;
+    box-sizing: border-box;
+    justify-items: center;
+    text-align: center;
+  }
+  .home-feature-links > a span,
+  .home-feature-links > a b,
+  .home-feature-links > a small {
+    width: 100%;
+    text-align: center;
+  }
+  .join-banner {
+    width: 100%;
+    box-sizing: border-box;
+    padding-left: 7%;
+    padding-right: 7%;
+    min-height: 0;
+  }
+  .join-banner > div {
+    width: 100%;
+    max-width: 100%;
+  }
+  .join-banner h2,
+  .join-banner p {
+    max-width: 100%;
+    width: 100%;
+  }
+}
