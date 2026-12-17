@@ -2262,3 +2262,30 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     width: 100%;
   }
 }
+
+
+/* Fix the mobile homepage destination cards: use the full viewport width.
+   Centre the section itself in the viewport and let each card stretch across
+   the available inner width instead of inheriting a narrow content width. */
+@media (max-width: 760px) {
+  .home-feature-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    margin-right: 0;
+    padding-left: 6vw;
+    padding-right: 6vw;
+    box-sizing: border-box;
+    justify-items: stretch;
+  }
+  .home-feature-section > a,
+  .home-feature-links > a {
+    display: grid;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
