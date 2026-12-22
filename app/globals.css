@@ -2140,3 +2140,101 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
   .home-hero .hero-art .book-mid:hover { transform: translateY(-19px) rotate(7deg) scale(1.1); }
   .home-hero .hero-art .book-front:hover { transform: translate(8px,-15px) rotate(13deg) scale(1.1); }
 }
+
+
+/* Clear, functional hover/tap interaction for the three homepage book covers. */
+.home-hero .hero-art {
+  overflow: visible;
+  isolation: isolate;
+}
+.home-hero .hero-art .book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 19px;
+  box-sizing: border-box;
+  overflow: visible;
+  cursor: pointer;
+  transform-origin: center center;
+  transition: transform .32s cubic-bezier(.2,.8,.2,1), opacity .25s ease,
+    filter .25s ease, box-shadow .32s ease;
+}
+.home-hero .hero-art .book > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .22s ease, transform .22s ease;
+  text-align: center;
+  white-space: normal;
+}
+.home-hero .hero-art .book > span strong {
+  display: block;
+  font: 600 12px/1.9 'Poppins', sans-serif;
+  letter-spacing: 2.2px;
+}
+.home-hero .hero-art .book > span small {
+  display: block;
+  max-width: 135px;
+  font: 500 10px/1.6 'Poppins', sans-serif;
+  letter-spacing: .1px;
+  text-transform: none;
+}
+.home-hero .hero-art.has-active-book .book.is-dimmed {
+  opacity: .13;
+  filter: saturate(.35) brightness(.72);
+}
+.home-hero .hero-art .book.is-active {
+  z-index: 30 !important;
+  opacity: 1;
+  filter: brightness(1.12) saturate(1.08);
+  box-shadow: 20px 30px 55px rgba(0,0,0,.48), inset 7px 0 10px rgba(255,255,255,.09);
+}
+.home-hero .hero-art .book.is-active > span {
+  opacity: 1;
+  transform: translateY(0);
+}
+.home-hero .hero-art .book-back.is-active {
+  transform: translate(8px,-25px) rotate(0deg) scale(1.22);
+}
+.home-hero .hero-art .book-mid.is-active {
+  transform: translateY(-28px) rotate(0deg) scale(1.22);
+}
+.home-hero .hero-art .book-front.is-active {
+  transform: translate(-8px,-25px) rotate(0deg) scale(1.22);
+}
+.home-hero .hero-art .book:focus-visible {
+  outline: 3px solid #A99AFF;
+  outline-offset: 5px;
+}
+@media (hover: hover) and (min-width: 651px) {
+  .home-hero .hero-art:has(.book:hover) .book:not(:hover) {
+    opacity: .13;
+    filter: saturate(.35) brightness(.72);
+  }
+  .home-hero .hero-art .book:hover {
+    z-index: 30 !important;
+    opacity: 1;
+    filter: brightness(1.12) saturate(1.08);
+    box-shadow: 20px 30px 55px rgba(0,0,0,.48), inset 7px 0 10px rgba(255,255,255,.09);
+  }
+  .home-hero .hero-art .book:hover > span {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .home-hero .hero-art .book-back:hover { transform: translate(8px,-25px) rotate(0deg) scale(1.22); }
+  .home-hero .hero-art .book-mid:hover { transform: translateY(-28px) rotate(0deg) scale(1.22); }
+  .home-hero .hero-art .book-front:hover { transform: translate(-8px,-25px) rotate(0deg) scale(1.22); }
+}
+@media (max-width: 650px) {
+  .home-hero .hero-art .book.is-active {
+    transform: translateY(-18px) rotate(0deg) scale(1.16);
+  }
+  .home-hero .hero-art .book > span small {
+    font-size: 9px;
+    line-height: 1.45;
+  }
+}
