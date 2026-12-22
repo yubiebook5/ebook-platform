@@ -2080,3 +2080,53 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
 }
 .forgot-password-link:hover { text-decoration: underline; }
 .forgot-password-link:disabled { opacity: .55; cursor: wait; }
+
+
+/* Interactive homepage book stack: highlight one cover at a time. */
+.home-hero .hero-art .book {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .32s cubic-bezier(.2,.8,.2,1), opacity .28s ease,
+    filter .28s ease, box-shadow .32s ease;
+}
+.home-hero .hero-art .book > span {
+  transition: opacity .24s ease, transform .24s ease;
+}
+.home-hero .hero-art.has-active-book .book.is-dimmed {
+  opacity: .2;
+  filter: saturate(.45) brightness(.78);
+}
+.home-hero .hero-art .book.is-active {
+  z-index: 9;
+  opacity: 1;
+  filter: brightness(1.12) saturate(1.08);
+  box-shadow: 18px 28px 48px rgba(0,0,0,.42), inset 7px 0 10px rgba(255,255,255,.09);
+}
+.home-hero .hero-art .book-back.is-active {
+  transform: translate(-8px,-15px) rotate(-11deg) scale(1.1);
+}
+.home-hero .hero-art .book-mid.is-active {
+  transform: translateY(-19px) rotate(7deg) scale(1.1);
+}
+.home-hero .hero-art .book-front.is-active {
+  transform: translate(8px,-15px) rotate(13deg) scale(1.1);
+}
+.home-hero .hero-art .book:focus-visible {
+  outline: 3px solid #A99AFF;
+  outline-offset: 5px;
+}
+@media (hover: hover) and (min-width: 651px) {
+  .home-hero .hero-art .book:hover { z-index: 9; }
+  .home-hero .hero-art:has(.book:hover) .book:not(:hover) {
+    opacity: .2;
+    filter: saturate(.45) brightness(.78);
+  }
+  .home-hero .hero-art .book-back:hover { transform: translate(-8px,-15px) rotate(-11deg) scale(1.1); }
+  .home-hero .hero-art .book-mid:hover { transform: translateY(-19px) rotate(7deg) scale(1.1); }
+  .home-hero .hero-art .book-front:hover { transform: translate(8px,-15px) rotate(13deg) scale(1.1); }
+}
