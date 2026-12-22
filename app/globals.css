@@ -2238,3 +2238,23 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     line-height: 1.45;
   }
 }
+
+
+/* Book cover typography: title first at the top, description immediately below. */
+.home-hero .hero-art .book > span {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 9px;
+  padding-top: 12px;
+}
+.home-hero .hero-art .book > span strong {
+  display: block;
+  margin: 0;
+  line-height: 1.55;
+}
+.home-hero .hero-art .book > span small {
+  display: block;
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
