@@ -2095,7 +2095,13 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
     filter .28s ease, box-shadow .32s ease;
 }
 .home-hero .hero-art .book > span {
+  opacity: 0;
+  transform: translateY(7px);
   transition: opacity .24s ease, transform .24s ease;
+}
+.home-hero .hero-art .book.is-active > span {
+  opacity: 1;
+  transform: translateY(0);
 }
 .home-hero .hero-art.has-active-book .book.is-dimmed {
   opacity: .2;
@@ -2122,6 +2128,10 @@ body, button, input, textarea, select, nav, .brand, .brand-mark,
 }
 @media (hover: hover) and (min-width: 651px) {
   .home-hero .hero-art .book:hover { z-index: 9; }
+  .home-hero .hero-art .book:hover > span {
+    opacity: 1;
+    transform: translateY(0);
+  }
   .home-hero .hero-art:has(.book:hover) .book:not(:hover) {
     opacity: .2;
     filter: saturate(.45) brightness(.78);
